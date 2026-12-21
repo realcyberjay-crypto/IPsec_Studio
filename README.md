@@ -9,7 +9,9 @@ Offline, single-file tool that builds matching site-to-site IPsec configuration 
 - Cisco FTD — 7.2 / 7.4 / 7.6 via FMC: GUI steps, a values sheet and FTD CLI checks, route-based VTI or policy-based
 - Cisco ASA — 9.16 to 9.24, ASDM steps and CLI, as a route-based VTI or a policy-based crypto map with NAT exemption
 
-**What you get for each side:** GUI steps with menu paths, CLI or script, and verify / debug commands. It also includes compatibility checks, a table showing each parameter in each vendor's own terms, and ten sample templates.
+**Authentication:** pre-shared key, or certificates (local certificate, CA and subject DN per side; the tool never creates or stores certificates).
+
+**What you get for each side:** GUI steps with menu paths, CLI or script, and verify / debug commands. It also includes compatibility checks, a table showing each parameter in each vendor's own terms, and eleven sample templates.
 
 **How it works**
 - Phase 1 offers only the crypto both vendors support (Check Point phase 1: no GCM; DH 14/19/20).
