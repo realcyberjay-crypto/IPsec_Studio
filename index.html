@@ -117,6 +117,65 @@ label.f{display:flex;flex-direction:column;gap:4px;font-size:11.5px;font-weight:
 .tpl p{margin:0;color:var(--mute);font-size:12.5px;font-weight:500}.tpl .tags{display:flex;gap:6px;flex-wrap:wrap}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;z-index:80;padding:10px 18px;border-radius:14px;background:var(--gl2);-webkit-backdrop-filter:var(--glb);backdrop-filter:var(--glb);box-shadow:var(--edge),var(--lift2);font-weight:600;transition:all .4s var(--spring)}.toast.on{transform:translate(-50%,0);opacity:1}
 .foot{margin-top:28px;color:var(--mute);font-size:12px;text-align:center}
+
+/* ===== vivid Apple / Liquid Glass layer ===== */
+:root{--g-fgt:linear-gradient(145deg,#ff6a5c,#ff2d55 55%,#c4122f);--g-pan:linear-gradient(145deg,#ffb340,#ff7a1a 55%,#e8590c);--g-cp:linear-gradient(145deg,#ff5fbf,#bf5af2 60%,#7d3cff);
+--g-blue:linear-gradient(135deg,#40a9ff,#0a84ff 45%,#5e5ce6);--g-green:linear-gradient(135deg,#5be37d,#30d158 50%,#00b5a0);--g-violet:linear-gradient(135deg,#da8fff,#bf5af2 50%,#5e5ce6);--g-orange:linear-gradient(135deg,#ffd60a,#ff9f0a 50%,#ff6b2c);
+--gl:light-dark(rgba(255,255,255,.42),rgba(30,32,48,.42));--gl2:light-dark(rgba(255,255,255,.66),rgba(44,46,66,.6));--gl3:light-dark(rgba(255,255,255,.34),rgba(255,255,255,.05));--glb:saturate(220%) blur(30px)}
+body{background:light-dark(#e9edff,#06071a)}
+body::before{background:
+ radial-gradient(42% 38% at 8% 6%,light-dark(rgba(255,94,120,.55),rgba(255,55,95,.42)),transparent 70%),
+ radial-gradient(40% 40% at 92% 4%,light-dark(rgba(64,156,255,.6),rgba(10,132,255,.5)),transparent 70%),
+ radial-gradient(45% 45% at 70% 60%,light-dark(rgba(191,90,242,.45),rgba(160,70,255,.4)),transparent 70%),
+ radial-gradient(50% 42% at 15% 85%,light-dark(rgba(48,209,160,.45),rgba(0,190,160,.3)),transparent 70%),
+ radial-gradient(35% 35% at 50% 30%,light-dark(rgba(255,180,60,.35),rgba(255,140,30,.18)),transparent 70%);filter:saturate(1.15)}
+.card,.tb,.sheet .card{border:0}
+.card::after,.tb::after,.dev::after,.tun::after,.stp::after,.vt::after{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+ background:linear-gradient(135deg,light-dark(rgba(255,255,255,.95),rgba(255,255,255,.45)),light-dark(rgba(255,255,255,.2),rgba(255,255,255,.04)) 35%,transparent 55%,light-dark(rgba(255,255,255,.7),rgba(255,255,255,.22)));
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.tb,.stp,.vt{position:relative}
+.card{box-shadow:var(--edge),0 30px 70px -30px light-dark(rgba(60,40,160,.35),rgba(0,0,0,.8))}
+h1{font-size:40px;background:linear-gradient(100deg,light-dark(#1d1d1f,#fff) 0%,light-dark(#3a3aa8,#c9c3ff) 55%,light-dark(#b0287a,#ff9ed2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo i{background:var(--g-blue);border-radius:11px}
+button.pri{background:var(--g-blue);box-shadow:0 10px 24px -10px rgba(10,132,255,.9),inset 0 1px 0 rgba(255,255,255,.35)}button.pri:hover{background:var(--g-blue);filter:brightness(1.08)}
+button.pri:disabled{filter:grayscale(.7) opacity(.6);cursor:not-allowed}
+/* device cards */
+.dev{background:linear-gradient(180deg,color-mix(in srgb,var(--vc) 16%,transparent),transparent 55%),var(--gl3);box-shadow:inset 0 0 0 1px var(--line2),0 18px 40px -26px var(--vc)}
+.devname{font-size:21px;font-weight:700}
+.vt{background:var(--gl2);padding:14px 6px 10px}
+.vt .ico{display:grid;place-items:center;width:54px;height:40px;border-radius:13px;background:var(--panel3);transition:all .4s var(--spring);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.vt .ico svg{width:38px;height:26px}
+.vt.on .ico{background:var(--g);box-shadow:0 8px 20px -8px var(--vc),inset 0 1px 0 rgba(255,255,255,.5);transform:scale(1.08)}
+.vt.on{background:color-mix(in srgb,var(--vc) 10%,var(--gl2));box-shadow:inset 0 0 0 2px var(--vc),0 14px 30px -14px var(--vc)}
+/* tunnel: deep glass, always dark */
+.tun{background:radial-gradient(120% 90% at 50% 0%,#2a2470 0%,#121433 55%,#090a1f 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 20px 50px -24px rgba(40,30,140,.9);
+ --ink:#fff;--ink2:rgba(235,235,255,.85);--mute:rgba(210,210,240,.6);--panel:#151842;color:#fff}
+.tun::before{content:'';position:absolute;inset:0;background:radial-gradient(1px 1px at 20% 30%,#fff9,transparent),radial-gradient(1px 1px at 70% 20%,#fff8,transparent),radial-gradient(1.5px 1.5px at 85% 70%,#fff7,transparent),radial-gradient(1px 1px at 35% 80%,#fff6,transparent),radial-gradient(1px 1px at 55% 45%,#fff5,transparent);pointer-events:none}
+.tun .st{color:var(--mute)}
+.tun .chip{background:rgba(48,209,88,.18);color:#5bf08a}
+/* steps */
+.stp{background:var(--gl2)}
+.stp.on{background:var(--g-blue);color:#fff;box-shadow:0 12px 28px -12px rgba(10,132,255,.9)}.stp.on i{background:rgba(255,255,255,.25);color:#fff}
+.stp.done i{background:var(--g-green)}
+/* section headers */
+.hico{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--g);color:#fff;box-shadow:0 8px 18px -8px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.45);flex:none}
+.hico svg{width:18px;height:18px;stroke:#fff}
+h2{font-size:22px}
+.box{background:linear-gradient(180deg,color-mix(in srgb,var(--vc,var(--accent)) 11%,transparent),transparent 45%),var(--gl3)}
+.box .vdot,.otabs .vdot{width:12px;height:12px;border-radius:4px;background:var(--vg,var(--vc))}
+.ph{background:linear-gradient(180deg,color-mix(in srgb,var(--pc) 12%,transparent),transparent 50%),var(--gl3)}
+.ps{background:var(--gl2);padding:12px 16px}.ps b{display:flex;align-items:center;gap:8px}.ps b i{width:10px;height:10px;border-radius:50%;background:var(--g)}
+.ps.on{background:color-mix(in srgb,#0a84ff 12%,var(--gl2));box-shadow:inset 0 0 0 2px #0a84ff,0 12px 26px -14px rgba(10,132,255,.8)}
+.meter i{background:var(--g-green)!important}
+.ck{background:var(--gl2)}.ck .d{box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 22%,transparent),0 0 12px var(--c)}
+.map{background:var(--gl3);border-radius:16px;overflow:hidden}.map th{background:var(--gl2)}
+.ot.on{background:color-mix(in srgb,var(--vc) 14%,var(--gl2));box-shadow:inset 0 0 0 2px var(--vc),0 14px 30px -14px var(--vc)}
+.seg{background:var(--gl3);box-shadow:inset 0 0 0 1px var(--line)}.seg button.on{background:var(--g-blue);color:#fff;box-shadow:0 6px 14px -6px rgba(10,132,255,.8)}
+.gs{background:var(--gl2)}.gs::before{background:var(--vg,var(--vc))}
+.code{background:linear-gradient(160deg,#12163a,#0a0c1e 60%);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 24px 50px -24px rgba(30,20,120,.9)}
+.tpl{background:var(--gl2);transition:transform .35s var(--spring),box-shadow .3s}.tpl:hover{transform:translateY(-3px);box-shadow:var(--edge),var(--lift2)}
+.tpl .pair i{width:22px;height:22px;border-radius:7px;background:var(--g)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+
 @media (max-width:980px){.stage{grid-template-columns:1fr}.two{grid-template-columns:1fr}.tun{order:2}}
 @media (max-width:560px){.row,.row3{grid-template-columns:1fr}h1{font-size:27px}.logo small{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -205,7 +264,7 @@ const glyph=(v,c)=>`<svg viewBox="0 0 46 30" fill="none" stroke="${c||'currentCo
 function devCard(k){const d=S[k];const v=V[d.vendor];
   return`<div class="hd"><span class="side">Site ${k.toUpperCase()}</span><div class="sp"></div><span class="chip" style="--c:var(${v.col})">${esc(v.short)}</span></div>
   <input class="devname" data-k="${k}" data-f="name" value="${esc(d.name)}" aria-label="Device name" spellcheck="false">
-  <div class="vend">${Object.entries(V).map(([id,x])=>`<button class="vt${d.vendor===id?' on':''}" style="--vc:var(${x.col})" data-vendor="${id}" data-k="${k}">${glyph(id,d.vendor===id?`var(${x.col})`:'')}${esc(x.short)}<small>${esc(id==='cp'?'R81 · R82':x.vers[0].split('.')[0]+'.x'+(id==='pan'?' · 12.x':''))}</small></button>`).join('')}</div>
+  <div class="vend">${Object.entries(V).map(([id,x])=>`<button class="vt${d.vendor===id?' on':''}" style="--vc:var(${x.col})" data-vendor="${id}" data-k="${k}"><span class="ico" style="--g:var(--g-${id})">${glyph(id,d.vendor===id?'#fff':'')}</span>${esc(x.short)}<small>${esc(id==='cp'?'R81 · R82':x.vers[0].split('.')[0]+'.x'+(id==='pan'?' · 12.x':''))}</small></button>`).join('')}</div>
   <div class="row"><label class="f">Version<select data-k="${k}" data-f="ver">${v.vers.map(x=>`<option${x===d.ver?' selected':''}>${esc(x)}</option>`).join('')}</select></label>
   <label class="f">Configure with<select data-k="${k}" data-f="via"><option value="device"${d.via==='device'?' selected':''}>${d.vendor==='cp'?'SmartConsole + Gaia':'The firewall (GUI / CLI)'}</option><option value="mgr"${d.via==='mgr'?' selected':''}>${esc(v.mgr)}</option></select></label></div>`}
 function paintDevs(pulse){for(const k of['a','b']){const el=$('dev'+k.toUpperCase());el.style.setProperty('--vc',`var(${V[S[k].vendor].col})`);el.innerHTML=devCard(k);if(pulse===k){el.classList.remove('pulse');void el.offsetWidth;el.classList.add('pulse')}}}
@@ -215,7 +274,7 @@ function paintTun(){const c=S.c,ok=checks().filter(x=>x.s==='err').length===0;co
   $('tun').innerHTML=`<svg viewBox="0 0 320 190" role="img" aria-label="Tunnel between the two sites">
    <defs><linearGradient id="tg" x1="0" x2="1"><stop offset="0" style="stop-color:${ca}"/><stop offset="1" style="stop-color:${cb}"/></linearGradient>
    <filter id="tgl" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="4"/></filter></defs>
-   <path d="${p}" stroke="url(#tg)" stroke-width="16" stroke-linecap="round" fill="none" opacity=".16"/>
+   <path d="${p}" stroke="url(#tg)" stroke-width="18" stroke-linecap="round" fill="none" opacity=".35"/>
    <path d="${p}" stroke="url(#tg)" stroke-width="3" stroke-linecap="round" fill="none" stroke-dasharray="2 9" class="flowd"/>
    ${ok?`<path d="${p}" stroke="url(#tg)" stroke-width="7" fill="none" opacity=".45" filter="url(#tgl)"/>`:''}
    ${[0,1,2,3].map(i=>`<circle r="4" opacity="0" fill="${i%2?cb:ca}"><set attributeName="opacity" to="1" begin="${i*0.8}s"/><animateMotion dur="3.2s" begin="${i*0.8}s" repeatCount="indefinite" path="${p}" keyPoints="${i%2?'1;0':'0;1'}" keyTimes="0;1" calcMode="linear"/></circle>`).join('')}
@@ -412,7 +471,7 @@ const SRC={fgt:[['FortiOS CLI reference: vpn ipsec phase1-interface','https://do
 const STEPS=['Sites & networks','Crypto','Review','Configuration'];
 function paintSteps(){$('steps').innerHTML=STEPS.map((s,i)=>`<button class="stp${S.step===i?' on':''}${i<S.step?' done':''}" data-step="${i}"><i>${i<S.step?'✓':i+1}</i>${s}</button>`).join('')}
 const fld=(k,f,lab,ph,extra)=>`<label class="f">${lab}<input data-k="${k}" data-f="${f}" value="${esc(S[k][f])}" placeholder="${esc(ph||'')}" spellcheck="false"${extra||''}></label>`;
-function siteBox(k){const d=S[k],v=V[d.vendor];const vs=`--vc:var(${v.col})`;
+function siteBox(k){const d=S[k],v=V[d.vendor];const vs=`--vc:var(${v.col});--vg:var(--g-${d.vendor})`;
   let h=`<div class="box" style="${vs}"><div class="bh"><span class="vdot"></span><h3 style="margin:0">Site ${k.toUpperCase()} · ${esc(d.name||v.short)}</h3><div class="sp"></div><span class="hint">${esc(v.short)} ${esc(d.ver)}</span></div>
    <div class="row">${fld(k,'pub','Public IP (tunnel endpoint)','198.51.100.10')}${d.vendor==='pan'?fld(k,'pfx','Prefix length on that interface','24',' inputmode="numeric"'):fld(k,'wan','WAN interface',v.wan)}</div>
    ${d.vendor==='pan'?`<div class="row">${fld(k,'wan','WAN interface',v.wan)}${fld(k,'panTun','Tunnel interface number','10',' inputmode="numeric"')}</div>`:''}
@@ -425,7 +484,7 @@ function siteBox(k){const d=S[k],v=V[d.vendor];const vs=`--vc:var(${v.col})`;
    ${d.cpMode==='route'?`<div class="row">${fld(k,'cpVti','VTI ID (1–99)','10',' inputmode="numeric"')}${fld(k,'cpPkg','Policy package','Standard')}</div>`:''}
    <div class="row">${fld(k,'cpLayer','Access layer','Network')}${fld(k,'cpComm','Community name (optional)',safe(S.t.name)+'_Community')}</div>`;
   return h+'</div>'}
-function paintP0(){$('p0').innerHTML=`<div style="display:flex;align-items:center;gap:10px;margin-bottom:14px"><h2>Sites &amp; networks</h2><span class="mute small">Names, endpoints and the subnets that go through the tunnel</span></div>
+function paintP0(){$('p0').innerHTML=`<div style="display:flex;align-items:center;gap:10px;margin-bottom:14px"><span class="hico" style="--g:var(--g-blue)"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg></span><h2>Sites &amp; networks</h2><span class="mute small">Names, endpoints and the subnets that go through the tunnel</span></div>
   <div class="two">${siteBox('a')}${siteBox('b')}</div>
   <div class="box" style="margin-top:16px"><h3 style="margin:0">Tunnel</h3>
    <div class="row3"><label class="f">Tunnel name<input data-k="t" data-f="name" value="${esc(S.t.name)}" spellcheck="false"><span class="hint">FortiGate limits phase 1 names to 15 characters</span></label>
@@ -436,15 +495,15 @@ function paintP0(){$('p0').innerHTML=`<div style="display:flex;align-items:cente
 function pskMeter(){const m=$('pskm');if(!m)return;const p=S.t.psk||'';const sc=Math.min(100,p.length*3+(/[A-Z]/.test(p)?8:0)+(/[a-z]/.test(p)?8:0)+(/\d/.test(p)?8:0)+(/[^A-Za-z0-9]/.test(p)?8:0));m.style.width=sc+'%';m.style.background=sc>=80?'var(--green)':sc>=50?'var(--amber)':'var(--red)'}
 const opt=(arr,cur,dis)=>arr.map(([v,l])=>`<option value="${v}"${String(v)===String(cur)?' selected':''}${dis&&dis(v)?' disabled':''}>${l}</option>`).join('');
 function paintP1(){const c=S.c,vs=[S.a.vendor,S.b.vendor];const ok1=g=>vs.every(v=>DH_P1[v].includes(+g)),ok2=g=>vs.every(v=>DH_P2[v].includes(+g));
-  $('p1').innerHTML=`<div style="display:flex;align-items:center;gap:10px;margin-bottom:12px"><h2>Crypto</h2><span class="mute small">One set of values, rendered in each vendor's own names. Options neither side supports are greyed out.</span></div>
-  <div class="presets">${Object.entries(PRESETS).map(([id,p])=>`<button class="ps${S.preset===id?' on':''}" data-preset="${id}"><b>${p.l}</b><span>${p.d}</span></button>`).join('')}</div>
-  <div class="two"><div class="ph"><h3>Phase 1 · IKE<span class="chip">IKEv${c.ike}</span></h3>
+  $('p1').innerHTML=`<div style="display:flex;align-items:center;gap:10px;margin-bottom:12px"><span class="hico" style="--g:var(--g-violet)"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg></span><h2>Crypto</h2><span class="mute small">One set of values, rendered in each vendor's own names. Options neither side supports are greyed out.</span></div>
+  <div class="presets">${Object.entries(PRESETS).map(([id,p])=>`<button class="ps${S.preset===id?' on':''}" data-preset="${id}"><b><i style="--g:var(${({rec:'--g-blue',strong:'--g-violet',ecdh:'--g-green',legacy:'--g-orange'})[id]})"></i>${p.l}</b><span>${p.d}</span></button>`).join('')}</div>
+  <div class="two"><div class="ph" style="--pc:#0a84ff"><h3>Phase 1 · IKE<span class="chip">IKEv${c.ike}</span></h3>
    <div class="row"><label class="f">IKE version<select data-k="c" data-f="ike"><option value="2"${c.ike===2?' selected':''}>IKEv2</option><option value="1"${c.ike===1?' selected':''}>IKEv1 (main mode)</option></select></label>
    <label class="f">Encryption<select data-k="c" data-f="p1enc">${opt(ENC1,c.p1enc)}</select></label></div>
    <div class="row"><label class="f">Integrity / PRF<select data-k="c" data-f="p1int">${opt(INT,c.p1int)}</select></label>
    <label class="f">DH group<select data-k="c" data-f="p1dh">${opt([14,15,16,19,20,21].map(g=>[g,`Group ${g}${({14:' · 2048-bit MODP',15:' · 3072-bit',16:' · 4096-bit',19:' · 256-bit ECP',20:' · 384-bit ECP',21:' · 521-bit ECP'})[g]}`]),c.p1dh,g=>!ok1(g))}</select></label></div>
    <label class="f">Lifetime (seconds)<input data-k="c" data-f="p1life" value="${c.p1life}" inputmode="numeric"><span class="hint">${life.h(c.p1life)} · Check Point shows this in minutes (${Math.round(c.p1life/60)})</span></label></div>
-  <div class="ph"><h3>Phase 2 · IPsec ESP<span class="chip" style="--c:var(--violet)">${c.pfs?'PFS '+c.pfs:'no PFS'}</span></h3>
+  <div class="ph" style="--pc:#bf5af2"><h3>Phase 2 · IPsec ESP<span class="chip" style="--c:var(--violet)">${c.pfs?'PFS '+c.pfs:'no PFS'}</span></h3>
    <div class="row"><label class="f">Encryption<select data-k="c" data-f="p2enc">${opt(ENC2,c.p2enc)}</select></label>
    <label class="f">Integrity<select data-k="c" data-f="p2int"${/gcm/.test(c.p2enc)?' disabled':''}>${opt(INT,c.p2int)}</select>${/gcm/.test(c.p2enc)?'<span class="hint">GCM includes integrity</span>':''}</label></div>
    <div class="row"><label class="f">PFS group<select data-k="c" data-f="pfs"><option value="0"${!c.pfs?' selected':''}>Off</option>${opt([14,15,16,19,20,21].map(g=>[g,'Group '+g]),c.pfs,g=>!ok2(g))}</select></label>
@@ -460,15 +519,15 @@ function paintP2(){const R=checks(),col={ok:'green',info:'accent',warn:'amber',e
    ['PFS',c.pfs?'Group '+c.pfs:'off',c.pfs?`pfs enable · dhgrp ${c.pfs}`:'pfs disable',`dh-group ${c.pfs?M.pan.dh(c.pfs):'no-pfs'}`,c.pfs?`use-pfs true · ${M.cp.dh(c.pfs)}`:'use-pfs false'],
    ['Phase 2 lifetime',life.h(c.p2life),`keylifeseconds ${c.p2life}`,`lifetime ${c.p2life%3600?'seconds '+c.p2life:'hours '+c.p2life/3600}`,`${c.p2life} seconds`],
    ['Selectors',selMode().m==='pairs'?'subnet pairs':'0.0.0.0/0',selMode().m==='pairs'?'phase2 per pair':'phase2 0/0','proxy-id per pair / none','per_subnet / universal']];
-  $('p2').innerHTML=`<div style="display:flex;align-items:center;gap:10px;margin-bottom:12px"><h2>Review</h2><span class="mute small">Problems are listed first. Fix any red item before generating.</span></div>
+  $('p2').innerHTML=`<div style="display:flex;align-items:center;gap:10px;margin-bottom:12px"><span class="hico" style="--g:var(--g-green)"><svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><h2>Review</h2><span class="mute small">Problems are listed first. Fix any red item before generating.</span></div>
   <div class="chk">${R.sort((a,b)=>['err','warn','info','ok'].indexOf(a.s)-['err','warn','info','ok'].indexOf(b.s)).map((x,i)=>`<div class="ck" style="--c:var(--${col[x.s]});--i:${i}"><span class="d"></span><div><b>${esc(x.t)}</b>${x.d?`<div class="small mute">${esc(x.d)}</div>`:''}</div></div>`).join('')}</div>
   <h3 style="margin:20px 0 8px">The same value in each vendor's words</h3><div style="overflow:auto"><table class="map"><tr><th>Setting</th><th>Value</th><th>FortiGate</th><th>Palo Alto</th><th>Check Point</th></tr>${rows.map(r=>`<tr><td><b>${r[0]}</b></td><td>${esc(r[1])}</td><td><code>${esc(r[2])}</code></td><td><code>${esc(r[3])}</code></td><td><code>${esc(r[4])}</code></td></tr>`).join('')}</table></div>
   <div class="nav"><button data-go="1">← Back</button><button class="pri" data-go="3"${R.some(x=>x.s==='err')?' disabled title="Fix the red items first"':''}>Generate configuration →</button></div>`}
 function hl(s,lang){return esc(s).split('\n').map(l=>{if(/^\s*#/.test(l))return`<span class="c">${l}</span>`;
   return l.replace(/\b(config|edit|set|next|end|add|mgmt_cli|commit|show|get|diagnose|test|configure|save|install-policy|publish)\b/g,'<span class="k">$1</span>').replace(/(&quot;[^&]*?&quot;)/g,'<span class="s">$1</span>').replace(/\b(\d{1,3}(?:\.\d{1,3}){3}(?:\/\d{1,2})?)\b/g,'<span class="n">$1</span>')}).join('\n')}
 function paintP3(){const k=S.out,d=S[k],v=V[d.vendor];let g;try{g=GEN[d.vendor](k)}catch(e){g={blocks:[{t:'Error',c:String(e.stack||e)}],gui:[],verify:'',notes:[]}}
-  const vs=`--vc:var(${v.col})`;
-  let h=`<div class="otabs">${['a','b'].map(s=>{const x=S[s],xv=V[x.vendor];return`<button class="ot${S.out===s?' on':''}" style="--vc:var(${xv.col})" data-out="${s}"><span class="vdot" style="--vc:var(${xv.col})"></span>Site ${s.toUpperCase()} · ${esc(x.name)} <span class="hint">${esc(xv.short)} ${esc(x.ver)}${x.via==='mgr'?' via '+esc(xv.mgr.split(' ')[0]):''}</span></button>`}).join('')}<div class="sp"></div>
+  const vs=`--vc:var(${v.col});--vg:var(--g-${d.vendor})`;
+  let h=`<div style="display:flex;align-items:center;gap:10px;margin-bottom:14px"><span class="hico" style="--g:var(--g-orange)"><svg class="i" viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><h2>Configuration</h2><span class="mute small">Pick a side and a view</span></div><div class="otabs">${['a','b'].map(s=>{const x=S[s],xv=V[x.vendor];return`<button class="ot${S.out===s?' on':''}" style="--vc:var(${xv.col})" data-out="${s}"><span class="vdot" style="--vc:var(${xv.col});--vg:var(--g-${x.vendor})"></span>Site ${s.toUpperCase()} · ${esc(x.name)} <span class="hint">${esc(xv.short)} ${esc(x.ver)}${x.via==='mgr'?' via '+esc(xv.mgr.split(' ')[0]):''}</span></button>`}).join('')}<div class="sp"></div>
    <div class="seg">${[['gui','GUI steps'],['cli',d.vendor==='cp'?(d.via==='mgr'?'API / CLI':'CLI / API'):d.via==='mgr'?'Scripts':'CLI'],['verify','Verify']].map(([id,l])=>`<button class="${S.view===id?'on':''}" data-view="${id}">${l}</button>`).join('')}</div>
    <button id="dl" title="Download both sides as text">Download</button></div>`;
   if(g.notes.length)h+=`<div class="notes">${g.notes.map(([c,t])=>`<div class="note" style="--c:var(--${c})">${esc(t)}</div>`).join('')}</div>`;
@@ -523,7 +582,7 @@ const TPL=[
   s:{a:side('pan',{ver:'11.2',via:'mgr',name:'PA-STORE12',pub:'198.51.100.90',pfx:29,nets:'10.112.0.0/22',panTpl:'Stores-Network',panDg:'Stores'}),b:side('fgt',{ver:'7.4',via:'mgr',name:'FGT-REGION',pub:'203.0.113.100',nets:'10.0.0.0/12'}),t:{name:'STORE12-RGN'},preset:'rec'}},
  {n:'Check Point ↔ Palo Alto (legacy peer)',d:'IKEv1 main mode with AES-128 and SHA-1 for an older partner that cannot do IKEv2. The review flags the trade-offs.',tags:['R81.10','PAN-OS 11.1','IKEv1'],
   s:{a:side('cp',{ver:'R81.10',name:'CP-HQ',pub:'198.51.100.110',nets:'10.110.0.0/16'}),b:side('pan',{ver:'11.1',name:'PA-VENDOR',pub:'203.0.113.120',nets:'192.168.50.0/24'}),t:{name:'HQ-VENDOR'},preset:'legacy'}}];
-function openTpl(){$('tgrid').innerHTML=TPL.map((x,i)=>{const a=x.s.a.vendor,b=x.s.b.vendor;return`<button class="tpl" data-tpl="${i}"><div class="pair"><i style="background:var(${V[a].col})"></i>${esc(V[a].short)}<svg viewBox="0 0 24 24" class="i"><path d="M4 12h16M14 6l6 6-6 6M10 18l-6-6 6-6"/></svg><i style="background:var(${V[b].col})"></i>${esc(V[b].short)}</div><b>${esc(x.n)}</b><p>${esc(x.d)}</p><div class="tags">${x.tags.map(t=>`<span class="chip" style="--c:var(--indigo)">${esc(t)}</span>`).join('')}</div></button>`}).join('');$('sheet').classList.add('on')}
+function openTpl(){$('tgrid').innerHTML=TPL.map((x,i)=>{const a=x.s.a.vendor,b=x.s.b.vendor;return`<button class="tpl" data-tpl="${i}"><div class="pair"><i style="--g:var(--g-${a})"></i>${esc(V[a].short)}<svg viewBox="0 0 24 24" class="i"><path d="M4 12h16M14 6l6 6-6 6M10 18l-6-6 6-6"/></svg><i style="--g:var(--g-${b})"></i>${esc(V[b].short)}</div><b>${esc(x.n)}</b><p>${esc(x.d)}</p><div class="tags">${x.tags.map(t=>`<span class="chip" style="--c:var(--indigo)">${esc(t)}</span>`).join('')}</div></button>`}).join('');$('sheet').classList.add('on')}
 function loadTpl(i){const x=TPL[i].s,n=DEF();n.a=JSON.parse(JSON.stringify(x.a));n.b=JSON.parse(JSON.stringify(x.b));Object.assign(n.t,x.t||{});n.preset=x.preset||'rec';n.c={...PRESETS[n.preset].c,...(x.c||{})};n.t.psk=genPsk();n.step=0;S=n;
   $('sheet').classList.remove('on');paint();paintDevs('a');setTimeout(()=>paintDevs('b'),160);toast(`Loaded: ${TPL[i].n}`)}
 $('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')$('sheet').classList.remove('on')});
