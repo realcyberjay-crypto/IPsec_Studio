@@ -10,7 +10,7 @@
 --line:light-dark(rgba(0,0,0,.09),rgba(255,255,255,.1));--line2:light-dark(rgba(0,0,0,.05),rgba(255,255,255,.05));
 --ink:light-dark(#1d1d1f,#f5f5f7);--ink2:light-dark(#424245,#d1d1d6);--mute:light-dark(#6e6e73,#98989d);--faint:light-dark(#aeaeb2,#636366);
 --accent:light-dark(#0071e3,#0a84ff);--green:light-dark(#28a745,#30d158);--amber:light-dark(#e07800,#ff9f0a);--red:light-dark(#ff3b30,#ff453a);--violet:light-dark(#af52de,#bf5af2);--indigo:light-dark(#5856d6,#5e5ce6);--teal:light-dark(#0a9396,#40c8e0);--pink:light-dark(#d6336c,#ff6b9a);
---v-fgt:light-dark(#e0302a,#ff5a52);--v-pan:light-dark(#f06a1d,#ff8a3d);--v-cp:light-dark(#c2185b,#ff5ca8);--v-asa:light-dark(#0477b8,#38b6ff);
+--v-fgt:light-dark(#e0302a,#ff5a52);--v-pan:light-dark(#f06a1d,#ff8a3d);--v-cp:light-dark(#c2185b,#ff5ca8);--v-asa:light-dark(#0477b8,#38b6ff);--v-ftd:light-dark(#0b8a74,#34d6b5);
 --gl:light-dark(rgba(255,255,255,.56),rgba(38,38,44,.5));--gl2:light-dark(rgba(255,255,255,.76),rgba(46,46,52,.7));--gl3:light-dark(rgba(255,255,255,.42),rgba(255,255,255,.06));
 --glb:saturate(180%) blur(22px);
 --edge:inset 0 1px 0 light-dark(rgba(255,255,255,.95),rgba(255,255,255,.16)),inset 0 0 0 1px light-dark(rgba(255,255,255,.6),rgba(255,255,255,.08)),inset 0 -1px 0 light-dark(rgba(0,0,0,.04),rgba(0,0,0,.3));
@@ -52,7 +52,7 @@ h2{font:650 19px var(--disp);letter-spacing:-.015em;margin:0}h3{font:650 14px va
 .dev .hd{display:flex;align-items:center;gap:10px}.dev .side{font:700 11px var(--sans);letter-spacing:.08em;color:var(--mute);text-transform:uppercase}
 .devname{font:650 17px var(--disp);letter-spacing:-.01em;background:transparent;box-shadow:none;padding:2px 0;border-radius:6px}
 .devname:focus{box-shadow:0 2px 0 var(--accent)}
-.vend{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.vend{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 .vt{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px 10px;border-radius:16px;background:var(--gl2);box-shadow:var(--edge);font-weight:600;font-size:12.5px;color:var(--ink2);transition:transform .35s var(--spring),box-shadow .3s,background .3s}
 .vt:hover{transform:translateY(-2px)}.vt.on{color:var(--ink);background:color-mix(in srgb,var(--vc) 12%,var(--panel));box-shadow:inset 0 0 0 1.6px var(--vc),0 10px 24px -12px var(--vc);transform:translateY(-2px) scale(1.02)}
 .vt svg{width:46px;height:30px}.vt small{font-weight:500;color:var(--mute);font-size:10.5px}
@@ -119,7 +119,7 @@ label.f{display:flex;flex-direction:column;gap:4px;font-size:11.5px;font-weight:
 .foot{margin-top:28px;color:var(--mute);font-size:12px;text-align:center}
 
 /* ===== vivid Apple / Liquid Glass layer ===== */
-:root{--g-fgt:linear-gradient(145deg,#ff6a5c,#ff2d55 55%,#c4122f);--g-pan:linear-gradient(145deg,#ffb340,#ff7a1a 55%,#e8590c);--g-cp:linear-gradient(145deg,#ff5fbf,#bf5af2 60%,#7d3cff);--g-asa:linear-gradient(145deg,#64d8ff,#049fd9 55%,#005a9e);
+:root{--g-fgt:linear-gradient(145deg,#ff6a5c,#ff2d55 55%,#c4122f);--g-pan:linear-gradient(145deg,#ffb340,#ff7a1a 55%,#e8590c);--g-cp:linear-gradient(145deg,#ff5fbf,#bf5af2 60%,#7d3cff);--g-asa:linear-gradient(145deg,#64d8ff,#049fd9 55%,#005a9e);--g-ftd:linear-gradient(145deg,#6ff0c8,#1fbf9a 50%,#0a7f8f);
 --g-blue:linear-gradient(135deg,#40a9ff,#0a84ff 45%,#5e5ce6);--g-green:linear-gradient(135deg,#5be37d,#30d158 50%,#00b5a0);--g-violet:linear-gradient(135deg,#da8fff,#bf5af2 50%,#5e5ce6);--g-orange:linear-gradient(135deg,#ffd60a,#ff9f0a 50%,#ff6b2c);
 --gl:light-dark(rgba(255,255,255,.42),rgba(30,32,48,.42));--gl2:light-dark(rgba(255,255,255,.66),rgba(44,46,66,.6));--gl3:light-dark(rgba(255,255,255,.34),rgba(255,255,255,.05));--glb:saturate(220%) blur(30px)}
 body{background:light-dark(#e9edff,#06071a)}
@@ -143,8 +143,8 @@ button.pri:disabled{filter:grayscale(.7) opacity(.6);cursor:not-allowed}
 .dev{background:linear-gradient(180deg,color-mix(in srgb,var(--vc) 16%,transparent),transparent 55%),var(--gl3);box-shadow:inset 0 0 0 1px var(--line2),0 18px 40px -26px var(--vc)}
 .devname{font-size:21px;font-weight:700}
 .vt{background:var(--gl2);padding:14px 6px 10px}
-.vt .ico{display:grid;place-items:center;width:48px;height:36px;border-radius:13px;background:var(--panel3);transition:all .4s var(--spring);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
-.vt .ico svg{width:34px;height:23px}.vt{font-size:12px}
+.vt .ico{display:grid;place-items:center;width:42px;height:32px;border-radius:13px;background:var(--panel3);transition:all .4s var(--spring);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.vt .ico svg{width:30px;height:21px}.vt{font-size:11.5px;padding:12px 2px 9px!important;white-space:nowrap}.vt small{font-size:9.5px}
 .vt.on .ico{background:var(--g);box-shadow:0 8px 20px -8px var(--vc),inset 0 1px 0 rgba(255,255,255,.5);transform:scale(1.08)}
 .vt.on{background:color-mix(in srgb,var(--vc) 10%,var(--gl2));box-shadow:inset 0 0 0 2px var(--vc),0 14px 30px -14px var(--vc)}
 /* tunnel: deep glass, always dark */
@@ -183,7 +183,7 @@ h2{font-size:22px}
 </head>
 <body>
 <header class="tb">
-  <div class="logo"><i><svg class="i" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg></i><div><b>IPsec Studio</b><small>Site-to-site configs for FortiGate · Palo Alto · Check Point · Cisco ASA</small></div></div>
+  <div class="logo"><i><svg class="i" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg></i><div><b>IPsec Studio</b><small>Site-to-site configs for FortiGate · Palo Alto · Check Point · Cisco ASA · FTD</small></div></div>
   <div class="sp"></div>
   <button id="btnTpl"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg> Templates</button>
   <button class="ghost" id="btnReset" title="Start over">Reset</button>
@@ -223,10 +223,11 @@ const V={
  fgt:{name:'FortiGate',short:'FortiGate',os:'FortiOS',vers:['7.0','7.2','7.4','7.6'],mgr:'FortiManager',col:'--v-fgt',wan:'port1',lan:'port2'},
  pan:{name:'Palo Alto Networks',short:'Palo Alto',os:'PAN-OS',vers:['11.1','11.2','12.1'],mgr:'Panorama',col:'--v-pan',wan:'ethernet1/1',lan:'ethernet1/2'},
  cp:{name:'Check Point',short:'Check Point',os:'',vers:['R81','R81.10','R81.20','R82','R82.10'],mgr:'Management API (mgmt_cli)',col:'--v-cp',wan:'eth1',lan:'eth2'},
- asa:{name:'Cisco ASA',short:'Cisco ASA',os:'ASA',vers:['9.16','9.18','9.20','9.22','9.24'],mgr:'ASDM',col:'--v-asa',wan:'outside',lan:'inside'}};
+ asa:{name:'Cisco ASA',short:'Cisco ASA',os:'ASA',vers:['9.16','9.18','9.20','9.22','9.24'],mgr:'ASDM',col:'--v-asa',wan:'outside',lan:'inside'},
+ ftd:{name:'Cisco Secure Firewall Threat Defense',short:'Cisco FTD',os:'FTD',vers:['7.2','7.4','7.6'],mgr:'FMC',col:'--v-ftd',wan:'outside',lan:'inside'}};
 /* crypto option sets: which values each vendor can use (from the vendor CLI / API references) */
-const DH_P1={fgt:[14,15,16,19,20,21],pan:[14,15,16,19,20,21],cp:[14,19,20],asa:[14,15,16,19,20,21]};
-const DH_P2={fgt:[14,15,16,19,20,21],pan:[14,15,16,19,20,21],cp:[14,15,16,19,20],asa:[14,15,16,19,20,21]};
+const DH_P1={fgt:[14,15,16,19,20,21],pan:[14,15,16,19,20,21],cp:[14,19,20],asa:[14,15,16,19,20,21],ftd:[14,15,16,19,20,21]};
+const DH_P2={fgt:[14,15,16,19,20,21],pan:[14,15,16,19,20,21],cp:[14,15,16,19,20],asa:[14,15,16,19,20,21],ftd:[14,15,16,19,20,21]};
 const ENC1=[['aes128','AES-128-CBC'],['aes256','AES-256-CBC']];
 const ENC2=[['aes128','AES-128-CBC'],['aes256','AES-256-CBC'],['aes128gcm','AES-128-GCM'],['aes256gcm','AES-256-GCM']];
 const INT=[['sha1','SHA-1'],['sha256','SHA-256'],['sha384','SHA-384'],['sha512','SHA-512']];
@@ -239,7 +240,8 @@ const PRESETS={
 const side=(vendor,o)=>Object.assign({vendor,ver:V[vendor].vers[V[vendor].vers.length-2]||V[vendor].vers[0],via:'device',name:'',wan:V[vendor].wan,pub:'',pfx:24,lan:V[vendor].lan,nets:'',tunIp:'',
   panRouter:'vr',panRtr:'default',panTun:10,zIn:'trust',zVpn:'VPN',panTpl:'',panDg:'',
   cpMode:'domain',cpVti:10,cpPkg:'Standard',cpLayer:'Network',cpComm:'',
-  asaMode:'vti',asaVti:100,asaMap:'outside_map',asaSeq:10},o||{});
+  asaMode:'vti',asaVti:100,asaMap:'outside_map',asaSeq:10,
+  ftdMode:'vti',ftdVti:1,ftdZone:'VTI-Zone',ftdIn:'inside_zone',ftdAcp:''},o||{});
 const DEF=()=>({a:side('fgt',{name:'FGT-HQ',pub:'198.51.100.10',nets:'10.10.0.0/16',tunIp:'169.254.10.1/30'}),b:side('pan',{name:'PA-BRANCH',pub:'203.0.113.20',nets:'10.20.0.0/16',tunIp:'169.254.10.2/30'}),
   t:{name:'HQ-BRANCH',psk:'',natt:true,dpd:true,sel:'auto'},c:{...PRESETS.rec.c},preset:'rec',step:0,out:'a',view:'gui'});
 let S=DEF();
@@ -261,15 +263,16 @@ function genPsk(){const a='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz2345
 const GLYPH={fgt:'<rect x="3" y="7" width="40" height="16" rx="4"/><circle cx="9" cy="15" r="1.6"/><path d="M15 12h3v6h-3zM20 12h3v6h-3zM25 12h3v6h-3zM30 12h3v6h-3z"/><path d="M37 12v6"/>',
  pan:'<rect x="5" y="4" width="36" height="22" rx="4"/><path d="M5 11h36"/><circle cx="10" cy="7.5" r="1.3"/><circle cx="14.5" cy="7.5" r="1.3"/><path d="M11 16h4v5h-4zM17 16h4v5h-4zM23 16h4v5h-4zM29 16h4v5h-4z"/>',
  cp:'<rect x="4" y="5" width="38" height="20" rx="5"/><path d="M10 10v10M15 10v10"/><path d="M21 12h16M21 15h16M21 18h11"/>',
+ ftd:'<rect x="3" y="8" width="40" height="14" rx="3.5"/><path d="M9 11.5l3-1.2 3 1.2v2.6c0 1.9-1.3 3.2-3 3.8-1.7-.6-3-1.9-3-3.8z"/><path d="M20 13h4v4h-4zM26 13h4v4h-4zM32 13h4v4h-4z"/>',
  asa:'<rect x="3" y="9" width="40" height="12" rx="3"/><path d="M8 15h6M17 13v4M20 13v4M23 13v4M26 13v4M29 13v4"/><circle cx="37" cy="15" r="1.6"/>'};
 const glyph=(v,c)=>`<svg viewBox="0 0 46 30" fill="none" stroke="${c||'currentColor'}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${GLYPH[v]}</svg>`;
 /* ================= device cards ================= */
 function devCard(k){const d=S[k];const v=V[d.vendor];
   return`<div class="hd"><span class="side">Site ${k.toUpperCase()}</span><div class="sp"></div><span class="chip" style="--c:var(${v.col})">${esc(v.short)}</span></div>
   <input class="devname" data-k="${k}" data-f="name" value="${esc(d.name)}" aria-label="Device name" spellcheck="false">
-  <div class="vend">${Object.entries(V).map(([id,x])=>`<button class="vt${d.vendor===id?' on':''}" style="--vc:var(${x.col})" data-vendor="${id}" data-k="${k}"><span class="ico" style="--g:var(--g-${id})">${glyph(id,d.vendor===id?'#fff':'')}</span>${esc(x.short)}<small>${esc(id==='cp'?'R81 · R82':id==='asa'?'9.16–9.24':x.vers[0].split('.')[0]+'.x'+(id==='pan'?' · 12.x':''))}</small></button>`).join('')}</div>
+  <div class="vend">${Object.entries(V).map(([id,x])=>`<button class="vt${d.vendor===id?' on':''}" style="--vc:var(${x.col})" data-vendor="${id}" data-k="${k}"><span class="ico" style="--g:var(--g-${id})">${glyph(id,d.vendor===id?'#fff':'')}</span>${esc(x.short)}<small>${esc(id==='cp'?'R81 · R82':id==='asa'?'9.16–9.24':id==='ftd'?'7.2–7.6':x.vers[0].split('.')[0]+'.x'+(id==='pan'?' · 12.x':''))}</small></button>`).join('')}</div>
   <div class="row"><label class="f">Version<select data-k="${k}" data-f="ver">${v.vers.map(x=>`<option${x===d.ver?' selected':''}>${esc(x)}</option>`).join('')}</select></label>
-  <label class="f">Configure with<select data-k="${k}" data-f="via">${d.vendor==='asa'?'<option value="device" selected>ASDM + CLI</option>':`<option value="device"${d.via==='device'?' selected':''}>${d.vendor==='cp'?'SmartConsole + Gaia':'The firewall (GUI / CLI)'}</option><option value="mgr"${d.via==='mgr'?' selected':''}>${esc(v.mgr)}</option>`}</select></label></div>`}
+  <label class="f">Configure with<select data-k="${k}" data-f="via">${d.vendor==='asa'?'<option value="device" selected>ASDM + CLI</option>':d.vendor==='ftd'?'<option value="device" selected>FMC (cdFMC)</option>':`<option value="device"${d.via==='device'?' selected':''}>${d.vendor==='cp'?'SmartConsole + Gaia':'The firewall (GUI / CLI)'}</option><option value="mgr"${d.via==='mgr'?' selected':''}>${esc(v.mgr)}</option>`}</select></label></div>`}
 function paintDevs(pulse){for(const k of['a','b']){const el=$('dev'+k.toUpperCase());el.style.setProperty('--vc',`var(${V[S[k].vendor].col})`);el.innerHTML=devCard(k);if(pulse===k){el.classList.remove('pulse');void el.offsetWidth;el.classList.add('pulse')}}}
 /* ================= tunnel animation ================= */
 function paintTun(){const c=S.c,ok=checks().filter(x=>x.s==='err').length===0;const ca=`var(${V[S.a.vendor].col})`,cb=`var(${V[S.b.vendor].col})`;
@@ -289,8 +292,8 @@ function paintTun(){const c=S.c,ok=checks().filter(x=>x.s==='err').length===0;co
    <text x="160" y="178" text-anchor="middle" font-size="11" fill="var(--mute)">${esc(selMode().label)}</text></svg>
    <div class="st">${ok?'<span class="chip" style="--c:var(--green)">Ready to generate</span>':'<span class="chip" style="--c:var(--amber)">Check the highlighted items</span>'}</div>`}
 /* ================= selector mode ================= */
-function selMode(){const cpd=['a','b'].some(k=>(S[k].vendor==='cp'&&S[k].cpMode==='domain')||(S[k].vendor==='asa'&&S[k].asaMode==='map'));const m=S.t.sel==='auto'?(cpd?'pairs':'any'):S.t.sel;
-  return{m,label:m==='pairs'?'Phase 2 selectors: one per subnet pair':'Phase 2 selectors: 0.0.0.0/0 (route-based)',why:cpd&&S.t.sel==='auto'?'A policy-based side (Check Point domain-based or ASA crypto map) negotiates one SA per subnet pair, so the other side must offer exactly the same pairs.':''}}
+function selMode(){const cpd=['a','b'].some(k=>(S[k].vendor==='cp'&&S[k].cpMode==='domain')||(S[k].vendor==='asa'&&S[k].asaMode==='map')||(S[k].vendor==='ftd'&&S[k].ftdMode==='map'));const m=S.t.sel==='auto'?(cpd?'pairs':'any'):S.t.sel;
+  return{m,label:m==='pairs'?'Phase 2 selectors: one per subnet pair':'Phase 2 selectors: 0.0.0.0/0 (route-based)',why:cpd&&S.t.sel==='auto'?'A policy-based side (Check Point domain-based, ASA or FTD crypto map) negotiates one SA per subnet pair, so the other side must offer exactly the same pairs.':''}}
 /* ================= checks ================= */
 function checks(){const R=[],e=(s,t,d)=>R.push({s,t,d});const A=S.a,B=S.b,c=S.c;
   for(const k of['a','b']){const d=S[k],L=k.toUpperCase();
@@ -303,6 +306,12 @@ function checks(){const R=[],e=(s,t,d)=>R.push({s,t,d});const A=S.a,B=S.b,c=S.c;
     if(d.vendor==='cp'&&c.pfs&&!DH_P2.cp.includes(+c.pfs))e('err',`Check Point phase 2 PFS does not offer DH ${c.pfs}; pick 14, 15, 16, 19 or 20.`);
     if(d.vendor==='pan'&&d.via==='mgr'&&(!d.panTpl||!d.panDg))e('warn',`Site ${L} (Panorama): enter the template and device group names.`);
     if(d.tunIp&&!tip(d.tunIp))e('err',`Site ${L}: tunnel IP "${d.tunIp}" must look like 169.254.10.1/30.`);
+    if(d.vendor==='ftd'){
+      if(d.ftdMode==='vti'&&!tip(d.tunIp))e('err',`Site ${L} (FTD VTI): enter a tunnel IP such as 169.254.10.1/30.`);
+      if(d.ftdMode==='map'&&selMode().m==='any')e('err',`Site ${L} (FTD policy-based): protected networks must be exact. Set Phase 2 selectors to "Automatic" or "Exact subnet pairs".`);
+      if(d.ftdMode==='vti'&&selMode().m==='pairs')e('warn',`Site ${L} (FTD route-based) proposes 0.0.0.0/0, but the other side expects subnet pairs. Use Policy Based (Crypto Map) on the FTD instead.`);
+      if(c.ike===1&&(c.p1int!=='sha1'||c.p2int!=='sha1'||/gcm/.test(c.p2enc)))e('err',`Site ${L} (FTD, IKEv1): this tool keeps IKEv1 to SHA-1 and AES-CBC, like the ASA. Use IKEv2 (Cisco's recommendation for new designs).`);
+      if(c.ike===1)e('warn',`Site ${L} (FTD): Cisco recommends IKEv2 for new designs; IKEv1 is not supported on CC/UCAPL-compliant devices.`)}
     if(d.vendor==='asa'){
       if(d.asaMode==='vti'&&!tip(d.tunIp))e('err',`Site ${L} (ASA VTI): enter a tunnel IP such as 169.254.10.1/30.`);
       if(d.asaMode==='map'&&selMode().m==='any')e('err',`Site ${L} (ASA crypto map): a crypto map needs exact subnets. Set Phase 2 selectors to "Automatic" or "Exact subnet pairs".`);
@@ -527,11 +536,53 @@ function genASA(k){const x=ctx(k),{d,p,tn,L,R,c}=x,vti=d.asaMode==='vti',v2=c.ik
   const notes=[['accent',vti?'Route-based VTI: the ASA proposes 0.0.0.0/0, which matches a route-based FortiGate, Palo Alto or Check Point VTI.':'Policy-based crypto map: the ASA negotiates one SA per local/remote subnet pair. The other side is generated with the same pairs.']];
   if(!v2)notes.push(['amber','IKEv1 on ASA: SHA-1 and AES-CBC only in this tool, per the Cisco IKEv1 references.']);
   return{blocks,gui,verify,notes,lang:'asa'}}
-const GEN={fgt:genFGT,pan:genPAN,cp:genCP,asa:genASA};
+/* ---------- Cisco FTD (FMC) ---------- */
+function genFTD(k){const x=ctx(k),{d,p,tn,L,R,pairs,c}=x,vti=d.ftdMode==='vti',v2=c.ike===2,ver=d.ver;const wan=d.wan||'outside',lan=d.lan||'inside';
+  const nm=tn.replace(/[^A-Za-z0-9_-]/g,'_'),ikeO=`IKEv${c.ike}-${nm}`,ipsO=`IPSEC-${nm}`,vname=`VTI-${nm}`.slice(0,48),zone=d.ftdZone||'VTI-Zone',inz=d.ftdIn||'inside_zone',acp=d.ftdAcp||'<access control policy on this FTD>';
+  const enc1={aes128:'AES',aes256:'AES-256'}[c.p1enc],int1={sha1:'SHA',sha256:'SHA256',sha384:'SHA384',sha512:'SHA512'}[c.p1int];
+  const enc2={aes128:'AES',aes256:'AES-256',aes128gcm:'AES-GCM',aes256gcm:'AES-GCM-256'}[c.p2enc],int2=/gcm/.test(c.p2enc)?'NULL':{sha1:'SHA-1',sha256:'SHA-256',sha384:'SHA-384',sha512:'SHA-512'}[c.p2int];
+  const addPath=ver==='7.2'?['Devices','VPN','Site To Site','Add VPN','Firepower Threat Defense Device']:ver==='7.4'?['Devices','VPN','Site To Site','+ Site To Site VPN']:['Devices','VPN','Site to Site','Add'];
+  const lo=L.map(n=>`${nm}-L-${n.ip}_${n.p}`),ro=R.map(n=>`${nm}-R-${n.ip}_${n.p}`);
+  const gui=[
+   {t:'Network objects',p:['Objects','Object Management','Network','Add Network','Add Object'],b:[`Local: ${L.map((n,i)=>`<code>${lo[i]}</code> = <code>${n.cidr}</code>`).join(' · ')}`,`Remote: ${R.map((n,i)=>`<code>${ro[i]}</code> = <code>${n.cidr}</code>`).join(' · ')}`,...(vti?[`Gateway host <code>${nm}-peer-vti</code> = <code>${x.tp?x.tp.ip:'peer VTI IP'}</code>`]:[])]},
+   {t:`IKEv${c.ike} policy object`,p:['Objects','Object Management','VPN',`IKEv${c.ike} Policy`,'Add'],b:[`Name <code>${ikeO}</code> · Encryption <b>${enc1}</b> · ${v2?`Integrity <b>${int1}</b> · PRF <b>${int1}</b>`:'Hash <b>SHA</b> · Authentication <b>Preshared Key</b>'} · Diffie-Hellman Group <b>${c.p1dh}</b> · Lifetime <b>${c.p1life}</b> seconds`,'You can also create it later with the + next to Policy on the IKE tab.']},
+   {t:`IKEv${c.ike} IPsec proposal object`,p:['Objects','Object Management','VPN',v2?'IKEv2 IPsec Proposal':'IKEv1 IPsec Proposal','Add'],b:[`Name <code>${ipsO}</code> · ESP Encryption <b>${enc2}</b> · ESP Hash <b>${int2}</b>${/gcm/.test(c.p2enc)?' (GCM has integrity built in)':''}`]},
+   ...(vti?[{t:'Security zone for the VTI',p:['Objects','Object Management','Interface','Add','Security Zone'],b:[`Name <code>${zone}</code>, interface type <b>Routed</b>. The VTI goes in it so access rules can match tunnel traffic.`]}]:[]),
+   {t:'Create the topology',p:addPath,b:[`Topology Name <code>${nm}</code> · <b>${vti?'Route Based (VTI)':'Policy Based (Crypto Map)'}</b> · Network Topology <b>Point to Point</b> · IKE Version <b>IKEv${c.ike}</b> only`]},
+   {t:'Node A: this FTD',b:vti?[`Device <b>${esc(d.name)}</b> · Virtual Tunnel Interface: click <b>+</b> to add one`,`New VTI: Name <code>${vname}</code> · Security Zone <code>${zone}</code> · Tunnel ID <b>${d.ftdVti||1}</b> · IP Address <code>${x.ti?x.ti.ip+'/'+x.ti.p:'?'}</code> · Tunnel Source <code>${wan}</code> · IPsec Tunnel mode <b>IPv4</b>`,'Click OK on the "VTI created" pop-up, then select the new VTI.']
+     :[`Device <b>${esc(d.name)}</b> · Interface <code>${wan}</code> · IP address is filled in from the interface`,`Protected Networks: ${lo.map(o=>`<code>${o}</code>`).join(' ')}`,`If your FMC shows <b>Exempt VPN traffic from network address translation</b>, tick it and choose the inside interface <code>${lan}</code>. Otherwise add the identity NAT rule in the NAT step.`]},
+   {t:'Node B: the peer (Extranet)',b:[`Device <b>Extranet</b> · Device Name <code>${esc(p.name)}</code> · Endpoint IP Address <code>${p.pub}</code>`,...(vti?[]:[`Protected Networks: ${ro.map(o=>`<code>${o}</code>`).join(' ')}`])]},
+   {t:'IKE tab',b:[`Policy <code>${ikeO}</code> (remove the defaults so only this one is offered)`,'Authentication Type <b>Pre-shared Manual Key</b>: enter and confirm the key. Automatic keys only work when FMC manages both ends.']},
+   {t:'IPsec tab',b:[`${v2?'IKEv2':'IKEv1'} IPsec Proposals: edit and select only <code>${ipsO}</code>`,`Enable Perfect Forward Secrecy <b>${c.pfs?'on, Modulus Group '+c.pfs:'off'}</b> · Lifetime Duration <b>${c.p2life}</b> seconds`,...(vti?[]:['Crypto Map Type <b>Static</b>'])]},
+   {t:'Advanced tab',b:[vti?'Leave defaults. The "Bypass Access Control policy for decrypted traffic" option does not apply to route-based VPN, so access rules are required.':'Tunnel: tick <b>Bypass Access Control policy for decrypted traffic (sysopt permit-vpn)</b>, or leave it off and add the access rules below (keeps inspection).','Save the topology.']},
+   ...(vti?[{t:'Static routes to the remote subnets',p:['Devices','Device Management',esc(d.name),'Routing','Static Route','Add Route'],b:[`Interface <code>${vname}</code> · Selected Network ${ro.map(o=>`<code>${o}</code>`).join(' ')} · Gateway <code>${nm}-peer-vti</code>`]}]
+     :[{t:'NAT exemption (if not ticked in the wizard)',p:['Devices','NAT',esc(d.name)],b:[`Add a <b>Manual NAT</b> rule above the PAT rules: Type <b>Static</b> · Source Interface <code>${lan}</code> · Destination Interface <code>${wan}</code>`,`Original Source = Translated Source = local networks · Original Destination = Translated Destination = remote networks · Advanced: <b>Do not proxy ARP on Destination Interface</b> and <b>Perform route lookup</b>`]}]),
+   {t:'Access control rules',p:['Policies','Access Control','Access Control',esc(acp)],b:vti?[`Allow <code>${inz}</code> → <code>${zone}</code>: local → remote networks`,`Allow <code>${zone}</code> → <code>${inz}</code>: remote → local networks (Cisco requires both directions for VTI)`]:[`Unless you ticked the sysopt bypass: allow local → remote and remote → local networks between <code>${inz}</code> and the outside zone.`]},
+   {t:'Deploy',p:['Deploy','Deployment',esc(d.name)],b:['Select the FTD and deploy. The Site To Site list in FMC shows the tunnel status once traffic brings it up; use the Verify tab for the FTD CLI checks.']}];
+  const sheet=[CA(`FMC values for ${d.name} (FTD ${ver}) → ${p.name} (${p.pub})`),CA('FTD is configured in FMC, not with CLI. Use this sheet while you click through the GUI steps.'),'',
+   `Topology           ${nm}`,`Type               ${vti?'Route Based (VTI)':'Policy Based (Crypto Map)'}, Point to Point, IKEv${c.ike}`,
+   `Node A             ${d.name}  interface ${wan}${vti?`  VTI ${vname} (Tunnel ID ${d.ftdVti||1}, ${x.ti?x.ti.ip+'/'+x.ti.p:'?'}, zone ${zone})`:''}`,
+   `Node B (Extranet)  ${p.name}  ${p.pub}`,...(vti?[]:[`Protected A        ${L.map(n=>n.cidr).join(', ')}`,`Protected B        ${R.map(n=>n.cidr).join(', ')}`]),'',
+   `IKEv${c.ike} policy       ${ikeO}: ${enc1} / ${v2?int1+' / PRF '+int1:'SHA'} / DH ${c.p1dh} / ${c.p1life} s`,
+   `IPsec proposal     ${ipsO}: ESP ${enc2} / ${int2}`,`PFS                ${c.pfs?'group '+c.pfs:'off'}`,`IPsec lifetime     ${c.p2life} s`,`Authentication     Pre-shared Manual Key = ${x.psk}`,'',
+   ...(vti?R.map(n=>`Static route       ${n.cidr} via ${vname} gateway ${x.tp?x.tp.ip:'?'}`):[`NAT exemption      ${lan} -> ${wan}, static identity, no-proxy-arp, route-lookup`]),
+   `Access rules       ${vti?`${inz} <-> ${zone}`:'local <-> remote (or sysopt permit-vpn)'}`,'',
+   CA('What FMC deploys to the FTD (read-only view: show running-config crypto / show running-config nat):'),
+   ...(v2?[`crypto ikev2 policy <n>`,` encryption ${{aes128:'aes',aes256:'aes-256'}[c.p1enc]}`,` integrity ${AS.i1[c.p1int]}`,` group ${c.p1dh}`,` prf ${AS.i1[c.p1int]}`,` lifetime seconds ${c.p1life}`,`crypto ipsec ikev2 ipsec-proposal ${ipsO}`,` protocol esp encryption ${AS.e2[c.p2enc]}`,` protocol esp integrity ${/gcm/.test(c.p2enc)?'null':AS.i2[c.p2int]}`]
+       :[`crypto ikev1 policy <n>`,` authentication pre-share`,` encryption ${AS.e1[c.p1enc]}`,` hash sha`,` group ${c.p1dh}`,` lifetime ${c.p1life}`]),
+   `tunnel-group ${p.pub} type ipsec-l2l`,...(vti?[`interface Tunnel${d.ftdVti||1}`,` nameif ${vname}`,` tunnel destination ${p.pub}`,` tunnel protection ipsec profile <generated>`]:[`crypto map CSM_${wan}_map <n> set peer ${p.pub}`])];
+  const a=host1(L[0]),b=host1(R[0]);
+  const verify=`${CA('FTD CLI (SSH or FMC Devices > Troubleshoot > Threat Defense CLI)')}\nshow crypto ${v2?'ikev2':'ikev1'} sa\nshow crypto ipsec sa peer ${p.pub}\nshow vpn-sessiondb l2l filter ipaddress ${p.pub}\nshow running-config crypto\n${vti?`show interface Tunnel${d.ftdVti||1}\nshow route ${b}\n`:'show running-config nat\n'}\n${CA('Simulate a packet from inside')}\npacket-tracer input ${lan} tcp ${a} 12345 ${b} 443 detailed\n\n${CA('Debug (stop with: undebug all)')}\n${v2?'debug crypto ikev2 protocol 127\ndebug crypto ikev2 platform 127':'debug crypto ikev1 127'}\ndebug crypto ipsec 127`;
+  const notes=[['accent','Cisco FTD is configured from FMC (or cloud-delivered FMC). The tab next to GUI steps is a values sheet plus a read-only view of what FMC pushes; do not paste it into the FTD.'],
+   ['accent',vti?'Route-based (VTI): FTD proposes 0.0.0.0/0. Access control rules in both directions are required; the sysopt bypass does not apply to VTI.':'Policy-based (crypto map): FTD negotiates each protected-network pair. The other side is generated with the same pairs.']];
+  if(ver==='7.2')notes.push(['amber','FMC 7.2 menu: Devices > VPN > Site To Site > Add VPN > Firepower Threat Defense Device.']);
+  return{blocks:[{t:`FMC ${ver} values sheet + deployed config (read-only)`,c:sheet.join('\n')}],gui,verify,notes,lang:'ftd'}}
+const GEN={fgt:genFGT,pan:genPAN,cp:genCP,asa:genASA,ftd:genFTD};
 /* ================= doc sources shown under each output ================= */
 const SRC={fgt:[['FortiOS CLI reference: vpn ipsec phase1-interface','https://docs.fortinet.com/document/fortigate/7.4.2/cli-reference/333620'],['FortiOS: basic site-to-site VPN (routes, blackhole, policies)','https://docs.fortinet.com/document/fortigate/7.6.0/administration-guide/913287'],['FortiManager: add a script (run targets)','https://docs.fortinet.com/document/fortimanager/7.4.0/administration-guide/219334']],
  pan:[['Set Up an IKE Gateway','https://docs.paloaltonetworks.com/network-security/ipsec-vpn/administration/set-up-site-to-site-vpn/set-up-an-ike-gateway'],['IKE Gateway General tab (11.2)','https://docs.paloaltonetworks.com/pan-os/11-2/pan-os-web-interface-help/network/network-network-profiles/network-network-profiles-ike-gateways/ike-gateway-general-tab'],['Panorama commit operations (12.1)','https://docs.paloaltonetworks.com/ngfw/help/12-1/panorama-web-interface/panorama-commit-operations']],
  asa:[['ASA 9.24 VPN CLI: Virtual Tunnel Interface','https://www.cisco.com/c/en/us/td/docs/security/asa/asa924/configuration/vpn/asa-924-vpn-config/vpn-vti.html'],['ASA 9.24 VPN CLI: IPsec and ISAKMP (crypto maps)','https://www.cisco.com/c/en/us/td/docs/security/asa/asa924/configuration/vpn/asa-924-vpn-config/vpn-ike.html'],['Site-to-site IKEv2 between ASAs (TechNote)','https://www.cisco.com/c/en/us/support/docs/security-vpn/internet-security-association-key-management-protocol-isakmp/221560-configure-a-site-to-site-ikev2-tunnel-be.html'],['ASDM 7.24: Virtual Tunnel Interface','https://www.cisco.com/c/en/us/td/docs/security/asa/asa924/asdm724/vpn/asdm-724-vpn-config/vpn-vti.html']],
+ ftd:[['FMC 7.6 Device Config: Site-to-Site VPN','https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/760/management-center-device-config-76/secure-connections-s2s.html'],['FMC 7.4 Device Config: Site-to-Site VPNs','https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/740/management-center-device-config-74/vpn-s2s.html'],['TechNote: Route-based S2S VPN on FMC-managed FTD','https://www.cisco.com/c/en/us/support/docs/security-vpn/ipsec-negotiation-ike-protocols/216276-configure-route-based-site-to-site-vpn-t.html'],['TechNote: S2S VPN on FTD managed by FMC','https://www.cisco.com/c/en/us/support/docs/security-vpn/ipsec-negotiation-ike-protocols/215470-site-to-site-vpn-configuration-on-ftd-ma.html']],
  cp:[['Gaia: VPN Tunnel Interfaces (R82)','https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_Gaia_AdminGuide/Content/Topics-GAG/VPN-Tunnel-Interfaces.htm'],['Site to Site VPN: Route Based VPN (R81.20)','https://sc1.checkpoint.com/documents/R81.20/WebAdminGuides/EN/CP_R81.20_SitetoSiteVPN_AdminGuide/Content/Topics-VPNSG/Route-Based-VPN.htm'],['VPN Domain advanced configuration (R82)','https://sc1.checkpoint.com/documents/R82/WebAdminGuides/EN/CP_R82_SitetoSiteVPN_AdminGuide/Content/Topics-VPNSG/VPN-Domain-Advanced-Configuration.htm'],['Management API reference','https://sc1.checkpoint.com/documents/latest/APIs/index.html']]};
 /* ================= panes ================= */
 const STEPS=['Sites & networks','Crypto','Review','Configuration'];
@@ -539,13 +590,16 @@ function paintSteps(){$('steps').innerHTML=STEPS.map((s,i)=>`<button class="stp$
 const fld=(k,f,lab,ph,extra)=>`<label class="f">${lab}<input data-k="${k}" data-f="${f}" value="${esc(S[k][f])}" placeholder="${esc(ph||'')}" spellcheck="false"${extra||''}></label>`;
 function siteBox(k){const d=S[k],v=V[d.vendor];const vs=`--vc:var(${v.col});--vg:var(--g-${d.vendor})`;
   let h=`<div class="box" style="${vs}"><div class="bh"><span class="vdot"></span><h3 style="margin:0">Site ${k.toUpperCase()} · ${esc(d.name||v.short)}</h3><div class="sp"></div><span class="hint">${esc(v.short)} ${esc(d.ver)}</span></div>
-   <div class="row">${fld(k,'pub','Public IP (tunnel endpoint)','198.51.100.10')}${d.vendor==='pan'?fld(k,'pfx','Prefix length on that interface','24',' inputmode="numeric"'):(d.vendor==='asa'?fld(k,'wan','Outside interface (nameif)','outside'):fld(k,'wan','WAN interface',v.wan))}</div>
+   <div class="row">${fld(k,'pub','Public IP (tunnel endpoint)','198.51.100.10')}${d.vendor==='pan'?fld(k,'pfx','Prefix length on that interface','24',' inputmode="numeric"'):(d.vendor==='asa'?fld(k,'wan','Outside interface (nameif)','outside'):d.vendor==='ftd'?fld(k,'wan','Outside interface (logical name)','outside'):fld(k,'wan','WAN interface',v.wan))}</div>
    ${d.vendor==='pan'?`<div class="row">${fld(k,'wan','WAN interface',v.wan)}${fld(k,'panTun','Tunnel interface number','10',' inputmode="numeric"')}</div>`:''}
    <label class="f">Protected subnets (one per line)<textarea data-k="${k}" data-f="nets" rows="3" spellcheck="false" placeholder="10.10.0.0/16">${esc(d.nets)}</textarea></label>`;
   if(d.vendor==='fgt')h+=`<div class="row">${fld(k,'lan','LAN interface (for policies)','port2')}${fld(k,'tunIp','Tunnel IP (optional)','169.254.10.1/30')}</div>`;
   if(d.vendor==='pan')h+=`<div class="row3">${fld(k,'zIn','Inside zone','trust')}${fld(k,'zVpn','VPN zone','VPN')}${fld(k,'tunIp','Tunnel IP (optional)','169.254.10.2/30')}</div>
    <div class="row"><label class="f">Routing<select data-k="${k}" data-f="panRouter"><option value="vr"${d.panRouter==='vr'?' selected':''}>Virtual router (legacy)</option><option value="lr"${d.panRouter==='lr'?' selected':''}>Logical router (Advanced Routing)</option></select></label>${fld(k,'panRtr','Router name','default')}</div>
    ${d.via==='mgr'?`<div class="row">${fld(k,'panTpl','Panorama template','Branch-Network')}${fld(k,'panDg','Device group','Branches')}</div>`:''}`;
+ if(d.vendor==='ftd')h+=`<div class="row">${fld(k,'lan','Inside interface (logical name)','inside')}<label class="f">VPN type<select data-k="${k}" data-f="ftdMode"><option value="vti"${d.ftdMode==='vti'?' selected':''}>Route Based (VTI)</option><option value="map"${d.ftdMode==='map'?' selected':''}>Policy Based (Crypto Map)</option></select></label></div>
+   ${d.ftdMode==='vti'?`<div class="row3">${fld(k,'tunIp','VTI IP','169.254.10.1/30')}${fld(k,'ftdVti','Tunnel ID','1',' inputmode="numeric"')}${fld(k,'ftdZone','VTI security zone','VTI-Zone')}</div>`:''}
+   <div class="row">${fld(k,'ftdIn','Inside security zone','inside_zone')}${fld(k,'ftdAcp','Access control policy','FTD-ACP')}</div>`;
   if(d.vendor==='asa')h+=`<div class="row">${fld(k,'lan','Inside interface (nameif)','inside')}<label class="f">VPN type<select data-k="${k}" data-f="asaMode"><option value="vti"${d.asaMode==='vti'?' selected':''}>Route-based (VTI)</option><option value="map"${d.asaMode==='map'?' selected':''}>Policy-based (crypto map)</option></select></label></div>
    ${d.asaMode==='vti'?`<div class="row">${fld(k,'tunIp','VTI IP','169.254.10.1/30')}${fld(k,'asaVti','Tunnel interface ID','100',' inputmode="numeric"')}</div>`:`<div class="row">${fld(k,'asaMap','Crypto map name','outside_map')}${fld(k,'asaSeq','Sequence number','10',' inputmode="numeric"')}</div>`}`;
   if(d.vendor==='cp')h+=`<div class="row"><label class="f">VPN type<select data-k="${k}" data-f="cpMode"><option value="domain"${d.cpMode==='domain'?' selected':''}>Domain-based (encryption domain)</option><option value="route"${d.cpMode==='route'?' selected':''}>Route-based (VTI)</option></select></label>${d.cpMode==='route'?fld(k,'tunIp','VTI local IP','169.254.10.1/30'):fld(k,'cpPkg','Policy package','Standard')}</div>
@@ -578,25 +632,25 @@ function paintP1(){const c=S.c,vs=[S.a.vendor,S.b.vendor];const ok1=g=>vs.every(
    <label class="f">Lifetime (seconds)<input data-k="c" data-f="p2life" value="${c.p2life}" inputmode="numeric"><span class="hint">${life.h(c.p2life)}</span></label></div></div></div>
   <div class="nav"><button data-go="0">← Back</button><button class="pri" data-go="2">Next: review →</button></div>`}
 function paintP2(){const R=checks(),col={ok:'green',info:'accent',warn:'amber',err:'red'};const c=S.c;
-  const AA=AS,g=/gcm/.test(c.p2enc);const rows=[['IKE version',`IKEv${c.ike}`,`ike-version ${c.ike}`,`protocol version ${c.ike===2?'ikev2':'ikev1'}`,c.ike===2?'IKEv2 only':'IKEv1 for IPv4…',`crypto ikev${c.ike} policy`],
-   ['Phase 1 encryption',ENCN[c.p1enc],`proposal ${M.fgt.p1(c.p1enc,c.p1int)}`,`encryption ${M.pan.e(c.p1enc)}`,M.cp.e(c.p1enc),`encryption ${AA.e1[c.p1enc]}`],
-   ['Phase 1 integrity',INTN[c.p1int],'(in proposal)',`hash ${c.p1int}`,c.p1int,c.ike===2?`integrity ${AA.i1[c.p1int]} · prf ${AA.i1[c.p1int]}`:'hash sha'],['Phase 1 DH',`Group ${c.p1dh}`,`dhgrp ${c.p1dh}`,`dh-group ${M.pan.dh(c.p1dh)}`,M.cp.dh(c.p1dh),`group ${c.p1dh}`],
-   ['Phase 1 lifetime',life.h(c.p1life),`keylife ${c.p1life}`,`lifetime ${c.p1life%3600?'seconds '+c.p1life:'hours '+c.p1life/3600}`,`${Math.round(c.p1life/60)} minutes`,`lifetime ${c.ike===2?'seconds ':''}${c.p1life}`],
-   ['Phase 2 encryption',ENCN[c.p2enc],`proposal ${M.fgt.p2(c.p2enc,c.p2int)}`,`esp encryption ${M.pan.e(c.p2enc)}`,M.cp.e(c.p2enc),c.ike===2?`protocol esp encryption ${AA.e2[c.p2enc]}`:AA.t1[c.p2enc]||'—'],
-   ['Phase 2 integrity',/gcm/.test(c.p2enc)?'(GCM)':INTN[c.p2int],'(in proposal)',`esp authentication ${/gcm/.test(c.p2enc)?'none':c.p2int}`,c.p2int,c.ike===2?`protocol esp integrity ${g?'null':AA.i2[c.p2int]}`:'esp-sha-hmac'],
-   ['PFS',c.pfs?'Group '+c.pfs:'off',c.pfs?`pfs enable · dhgrp ${c.pfs}`:'pfs disable',`dh-group ${c.pfs?M.pan.dh(c.pfs):'no-pfs'}`,c.pfs?`use-pfs true · ${M.cp.dh(c.pfs)}`:'use-pfs false',c.pfs?`set pfs group${c.pfs}`:'(no set pfs)'],
-   ['Phase 2 lifetime',life.h(c.p2life),`keylifeseconds ${c.p2life}`,`lifetime ${c.p2life%3600?'seconds '+c.p2life:'hours '+c.p2life/3600}`,`${c.p2life} seconds`,`set security-association lifetime seconds ${c.p2life}`],
-   ['Selectors',selMode().m==='pairs'?'subnet pairs':'0.0.0.0/0',selMode().m==='pairs'?'phase2 per pair':'phase2 0/0','proxy-id per pair / none','per_subnet / universal','crypto map ACL / VTI any']];
+  const AA=AS,g=/gcm/.test(c.p2enc);const rows=[['IKE version',`IKEv${c.ike}`,`ike-version ${c.ike}`,`protocol version ${c.ike===2?'ikev2':'ikev1'}`,c.ike===2?'IKEv2 only':'IKEv1 for IPv4…',`crypto ikev${c.ike} policy`,`IKEv${c.ike} Policy object`],
+   ['Phase 1 encryption',ENCN[c.p1enc],`proposal ${M.fgt.p1(c.p1enc,c.p1int)}`,`encryption ${M.pan.e(c.p1enc)}`,M.cp.e(c.p1enc),`encryption ${AA.e1[c.p1enc]}`,{aes128:'AES',aes256:'AES-256'}[c.p1enc]],
+   ['Phase 1 integrity',INTN[c.p1int],'(in proposal)',`hash ${c.p1int}`,c.p1int,c.ike===2?`integrity ${AA.i1[c.p1int]} · prf ${AA.i1[c.p1int]}`:'hash sha',c.ike===2?`Integrity + PRF ${AA.i1[c.p1int].toUpperCase()}`:'Hash SHA'],['Phase 1 DH',`Group ${c.p1dh}`,`dhgrp ${c.p1dh}`,`dh-group ${M.pan.dh(c.p1dh)}`,M.cp.dh(c.p1dh),`group ${c.p1dh}`,`Diffie-Hellman Group ${c.p1dh}`],
+   ['Phase 1 lifetime',life.h(c.p1life),`keylife ${c.p1life}`,`lifetime ${c.p1life%3600?'seconds '+c.p1life:'hours '+c.p1life/3600}`,`${Math.round(c.p1life/60)} minutes`,`lifetime ${c.ike===2?'seconds ':''}${c.p1life}`,`Lifetime ${c.p1life} s`],
+   ['Phase 2 encryption',ENCN[c.p2enc],`proposal ${M.fgt.p2(c.p2enc,c.p2int)}`,`esp encryption ${M.pan.e(c.p2enc)}`,M.cp.e(c.p2enc),c.ike===2?`protocol esp encryption ${AA.e2[c.p2enc]}`:AA.t1[c.p2enc]||'—',`ESP Encryption ${AA.e2[c.p2enc].toUpperCase()}`],
+   ['Phase 2 integrity',/gcm/.test(c.p2enc)?'(GCM)':INTN[c.p2int],'(in proposal)',`esp authentication ${/gcm/.test(c.p2enc)?'none':c.p2int}`,c.p2int,c.ike===2?`protocol esp integrity ${g?'null':AA.i2[c.p2int]}`:'esp-sha-hmac',`ESP Hash ${g?'NULL':AA.i2[c.p2int].toUpperCase()}`],
+   ['PFS',c.pfs?'Group '+c.pfs:'off',c.pfs?`pfs enable · dhgrp ${c.pfs}`:'pfs disable',`dh-group ${c.pfs?M.pan.dh(c.pfs):'no-pfs'}`,c.pfs?`use-pfs true · ${M.cp.dh(c.pfs)}`:'use-pfs false',c.pfs?`set pfs group${c.pfs}`:'(no set pfs)',c.pfs?`PFS Modulus Group ${c.pfs}`:'PFS off'],
+   ['Phase 2 lifetime',life.h(c.p2life),`keylifeseconds ${c.p2life}`,`lifetime ${c.p2life%3600?'seconds '+c.p2life:'hours '+c.p2life/3600}`,`${c.p2life} seconds`,`set security-association lifetime seconds ${c.p2life}`,`Lifetime Duration ${c.p2life} s`],
+   ['Selectors',selMode().m==='pairs'?'subnet pairs':'0.0.0.0/0',selMode().m==='pairs'?'phase2 per pair':'phase2 0/0','proxy-id per pair / none','per_subnet / universal','crypto map ACL / VTI any','Protected Networks / VTI any']];
   $('p2').innerHTML=`<div style="display:flex;align-items:center;gap:10px;margin-bottom:12px"><span class="hico" style="--g:var(--g-green)"><svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><h2>Review</h2><span class="mute small">Problems are listed first. Fix any red item before generating.</span></div>
   <div class="chk">${R.sort((a,b)=>['err','warn','info','ok'].indexOf(a.s)-['err','warn','info','ok'].indexOf(b.s)).map((x,i)=>`<div class="ck" style="--c:var(--${col[x.s]});--i:${i}"><span class="d"></span><div><b>${esc(x.t)}</b>${x.d?`<div class="small mute">${esc(x.d)}</div>`:''}</div></div>`).join('')}</div>
-  <h3 style="margin:20px 0 8px">The same value in each vendor's words</h3><div style="overflow:auto"><table class="map"><tr><th>Setting</th><th>Value</th><th>FortiGate</th><th>Palo Alto</th><th>Check Point</th><th>Cisco ASA</th></tr>${rows.map(r=>`<tr><td><b>${r[0]}</b></td><td>${esc(r[1])}</td><td><code>${esc(r[2])}</code></td><td><code>${esc(r[3])}</code></td><td><code>${esc(r[4])}</code></td><td><code>${esc(r[5])}</code></td></tr>`).join('')}</table></div>
+  <h3 style="margin:20px 0 8px">The same value in each vendor's words</h3><div style="overflow:auto"><table class="map"><tr><th>Setting</th><th>Value</th><th>FortiGate</th><th>Palo Alto</th><th>Check Point</th><th>Cisco ASA</th><th>Cisco FTD (FMC)</th></tr>${rows.map(r=>`<tr><td><b>${r[0]}</b></td><td>${esc(r[1])}</td><td><code>${esc(r[2])}</code></td><td><code>${esc(r[3])}</code></td><td><code>${esc(r[4])}</code></td><td><code>${esc(r[5])}</code></td><td><code>${esc(r[6])}</code></td></tr>`).join('')}</table></div>
   <div class="nav"><button data-go="1">← Back</button><button class="pri" data-go="3"${R.some(x=>x.s==='err')?' disabled title="Fix the red items first"':''}>Generate configuration →</button></div>`}
 function hl(s,lang){return esc(s).split('\n').map(l=>{if(/^\s*[#!]/.test(l))return`<span class="c">${l}</span>`;
   return l.replace(/\b(config|edit|set|next|end|add|mgmt_cli|commit|show|get|diagnose|test|configure|save|install-policy|publish)\b/g,'<span class="k">$1</span>').replace(/(&quot;[^&]*?&quot;)/g,'<span class="s">$1</span>').replace(/\b(\d{1,3}(?:\.\d{1,3}){3}(?:\/\d{1,2})?)\b/g,'<span class="n">$1</span>')}).join('\n')}
 function paintP3(){const k=S.out,d=S[k],v=V[d.vendor];let g;try{g=GEN[d.vendor](k)}catch(e){g={blocks:[{t:'Error',c:String(e.stack||e)}],gui:[],verify:'',notes:[]}}
   const vs=`--vc:var(${v.col});--vg:var(--g-${d.vendor})`;
   let h=`<div style="display:flex;align-items:center;gap:10px;margin-bottom:14px"><span class="hico" style="--g:var(--g-orange)"><svg class="i" viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><h2>Configuration</h2><span class="mute small">Pick a side and a view</span></div><div class="otabs">${['a','b'].map(s=>{const x=S[s],xv=V[x.vendor];return`<button class="ot${S.out===s?' on':''}" style="--vc:var(${xv.col})" data-out="${s}"><span class="vdot" style="--vc:var(${xv.col});--vg:var(--g-${x.vendor})"></span>Site ${s.toUpperCase()} · ${esc(x.name)} <span class="hint">${esc(xv.short)} ${esc(x.ver)}${x.via==='mgr'?' via '+esc(xv.mgr.split(' ')[0]):''}</span></button>`}).join('')}<div class="sp"></div>
-   <div class="seg">${[['gui','GUI steps'],['cli',d.vendor==='cp'?(d.via==='mgr'?'API / CLI':'CLI / API'):d.via==='mgr'?'Scripts':'CLI'],['verify','Verify']].map(([id,l])=>`<button class="${S.view===id?'on':''}" data-view="${id}">${l}</button>`).join('')}</div>
+   <div class="seg">${[['gui','GUI steps'],['cli',d.vendor==='ftd'?'Values sheet':d.vendor==='cp'?(d.via==='mgr'?'API / CLI':'CLI / API'):d.via==='mgr'?'Scripts':'CLI'],['verify','Verify']].map(([id,l])=>`<button class="${S.view===id?'on':''}" data-view="${id}">${l}</button>`).join('')}</div>
    <button id="dl" title="Download both sides as text">Download</button></div>`;
   if(g.notes.length)h+=`<div class="notes">${g.notes.map(([c,t])=>`<div class="note" style="--c:var(--${c})">${esc(t)}</div>`).join('')}</div>`;
   if(S.view==='gui')h+=`<div class="gsteps" style="${vs}">${g.gui.map((s,i)=>`<div class="gs" style="--i:${i}"><b class="t">${s.t}</b>${s.p?`<div class="path">${s.p.map(x=>`<span>${x}</span>`).join('<em>›</em>')}</div>`:''}<ul>${s.b.map(b=>`<li>${b}</li>`).join('')}</ul></div>`).join('')}</div>`;
@@ -612,7 +666,7 @@ function go(n){S.step=n;paint();window.scrollTo({top:document.querySelector('.st
 /* ================= events ================= */
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
   if(t.dataset.vendor){const k=t.dataset.k,v=t.dataset.vendor;if(S[k].vendor!==v){const o=S[k];S[k]=side(v,{name:o.name,pub:o.pub,nets:o.nets,tunIp:o.tunIp});
-      if(v==='cp'&&o.vendor!=='cp')S[k].name=o.name.replace(/^(FGT|PA|ASA)-/,'CP-');if(v==='fgt'&&o.vendor!=='fgt')S[k].name=o.name.replace(/^(CP|PA|ASA)-/,'FGT-');if(v==='pan'&&o.vendor!=='pan')S[k].name=o.name.replace(/^(CP|FGT|ASA)-/,'PA-');if(v==='asa'&&o.vendor!=='asa')S[k].name=o.name.replace(/^(CP|FGT|PA)-/,'ASA-');
+      if(v==='cp'&&o.vendor!=='cp')S[k].name=o.name.replace(/^(FGT|PA|ASA|FTD)-/,'CP-');if(v==='fgt'&&o.vendor!=='fgt')S[k].name=o.name.replace(/^(CP|PA|ASA|FTD)-/,'FGT-');if(v==='pan'&&o.vendor!=='pan')S[k].name=o.name.replace(/^(CP|FGT|ASA|FTD)-/,'PA-');if(v==='asa'&&o.vendor!=='asa')S[k].name=o.name.replace(/^(CP|FGT|PA|FTD)-/,'ASA-');if(v==='ftd'&&o.vendor!=='ftd')S[k].name=o.name.replace(/^(CP|FGT|PA|ASA)-/,'FTD-');
       for(const f of['p1dh','pfs']){const sets=f==='p1dh'?DH_P1:DH_P2;if(S.c[f]&&![S.a.vendor,S.b.vendor].every(x=>sets[x].includes(+S.c[f]))){S.c[f]=14;toast('DH group set to 14 to suit both vendors')}}
       paintDevs(k);paintTun();if(S.step!==1)paint();else paintP1()}return}
   if(t.dataset.go!=null){go(+t.dataset.go);return}
@@ -633,7 +687,7 @@ function setVal(el){const k=el.dataset.k,f=el.dataset.f;if(!k||!f)return null;co
 document.addEventListener('input',e=>{const r=setVal(e.target);if(!r)return;if(r.f==='psk')pskMeter();if(r.f==='name'&&r.k!=='t'){const o=document.querySelectorAll(`.devname[data-k=${r.k}]`);o.forEach(x=>{if(x!==e.target)x.value=S[r.k].name})}
   if(r.k==='c'&&(r.f==='p1life'||r.f==='p2life'))return;paintTun();const sh=$('selh');if(sh)sh.textContent=selMode().label});
 document.addEventListener('change',e=>{const r=setVal(e.target);if(!r)return;
-  if(['ver','via','cpMode','panRouter','asaMode'].includes(r.f)){paintDevs(r.k);if(S.step===0)paintP0()}
+  if(['ver','via','cpMode','panRouter','asaMode','ftdMode'].includes(r.f)){paintDevs(r.k);if(S.step===0)paintP0()}
   if(r.k==='c'){if(r.f==='p2enc'||r.f==='ike'||r.f==='pfs'||r.f==='p1dh'||/life/.test(r.f))paintP1()}
   if(r.f==='name'&&r.k!=='t'&&S.step===0)paintP0();paintTun()});
 /* ================= templates ================= */
@@ -653,7 +707,11 @@ const TPL=[
  {n:'Cisco ASA ↔ FortiGate (VTI)',d:'Route-based on both sides: ASA static VTI and a FortiGate interface tunnel, IKEv2 with DH 19.',tags:['ASA 9.20','FortiOS 7.4','VTI'],
   s:{a:side('asa',{ver:'9.20',name:'ASA-HQ',pub:'198.51.100.130',nets:'10.130.0.0/16',tunIp:'169.254.40.1/30',asaVti:40}),b:side('fgt',{ver:'7.4',name:'FGT-BRANCH',pub:'203.0.113.140',nets:'10.140.0.0/16',tunIp:'169.254.40.2/30'}),t:{name:'HQ-BR-ASA'},preset:'ecdh'}},
  {n:'Cisco ASA ↔ Check Point (crypto map)',d:'Classic policy-based tunnel: ASA crypto map with NAT exemption, Check Point domain-based with two subnets.',tags:['ASA 9.18','R81.20','crypto map'],
-  s:{a:side('asa',{ver:'9.18',name:'ASA-DC',pub:'198.51.100.150',nets:'10.150.0.0/16',asaMode:'map'}),b:side('cp',{ver:'R81.20',name:'CP-PARTNER2',pub:'203.0.113.160',nets:'172.16.30.0/24\n172.16.40.0/24'}),t:{name:'DC-PARTNER2'},preset:'rec'}}];
+  s:{a:side('asa',{ver:'9.18',name:'ASA-DC',pub:'198.51.100.150',nets:'10.150.0.0/16',asaMode:'map'}),b:side('cp',{ver:'R81.20',name:'CP-PARTNER2',pub:'203.0.113.160',nets:'172.16.30.0/24\n172.16.40.0/24'}),t:{name:'DC-PARTNER2'},preset:'rec'}},
+ {n:'Cisco FTD ↔ Palo Alto (VTI)',d:'FMC route-based topology with an extranet Palo Alto peer, VTI security zone and access rules both ways.',tags:['FMC 7.4','PAN-OS 11.2','VTI'],
+  s:{a:side('ftd',{ver:'7.4',name:'FTD-HQ',pub:'198.51.100.170',nets:'10.170.0.0/16',tunIp:'169.254.50.1/30',ftdVti:5,ftdAcp:'HQ-ACP'}),b:side('pan',{ver:'11.2',name:'PA-SITE',pub:'203.0.113.180',nets:'10.180.0.0/16',tunIp:'169.254.50.2/30'}),t:{name:'HQ-SITE-FTD'},preset:'rec'}},
+ {n:'Cisco FTD ↔ Cisco ASA (crypto map)',d:'FMC policy-based topology with protected networks and NAT exemption, facing an ASA crypto map.',tags:['FMC 7.6','ASA 9.22','crypto map'],
+  s:{a:side('ftd',{ver:'7.6',name:'FTD-DC2',pub:'198.51.100.190',nets:'10.190.0.0/16',ftdMode:'map',ftdAcp:'DC2-ACP'}),b:side('asa',{ver:'9.22',name:'ASA-LEGACY',pub:'203.0.113.200',nets:'192.168.60.0/24',asaMode:'map'}),t:{name:'DC2-LEGACY'},preset:'strong'}}];
 function openTpl(){$('tgrid').innerHTML=TPL.map((x,i)=>{const a=x.s.a.vendor,b=x.s.b.vendor;return`<button class="tpl" data-tpl="${i}"><div class="pair"><i style="--g:var(--g-${a})"></i>${esc(V[a].short)}<svg viewBox="0 0 24 24" class="i"><path d="M4 12h16M14 6l6 6-6 6M10 18l-6-6 6-6"/></svg><i style="--g:var(--g-${b})"></i>${esc(V[b].short)}</div><b>${esc(x.n)}</b><p>${esc(x.d)}</p><div class="tags">${x.tags.map(t=>`<span class="chip" style="--c:var(--indigo)">${esc(t)}</span>`).join('')}</div></button>`}).join('');$('sheet').classList.add('on')}
 function loadTpl(i){const x=TPL[i].s,n=DEF();n.a=JSON.parse(JSON.stringify(x.a));n.b=JSON.parse(JSON.stringify(x.b));Object.assign(n.t,x.t||{});n.preset=x.preset||'rec';n.c={...PRESETS[n.preset].c,...(x.c||{})};n.t.psk=genPsk();n.step=0;S=n;
   $('sheet').classList.remove('on');paint();paintDevs('a');setTimeout(()=>paintDevs('b'),160);toast(`Loaded: ${TPL[i].n}`)}
