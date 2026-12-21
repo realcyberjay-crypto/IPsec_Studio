@@ -611,13 +611,17 @@ const SRC={fgt:[['FortiOS 7.4: Site-to-site VPN with digital certificate','https
 const STEPS=['Sites & networks','Crypto','Review','Configuration'];
 function paintSteps(){$('steps').innerHTML=STEPS.map((s,i)=>`<button class="stp${S.step===i?' on':''}${i<S.step?' done':''}" data-step="${i}"><i>${i<S.step?'✓':i+1}</i>${s}</button>`).join('')}
 /* plain-English label + hint for every field, written from this firewall's point of view */
-function LH(k,f,lab){const d=S[k],me=k.toUpperCase(),pr=k==='a'?'B':'A',v=d.vendor;const L={
- pub:[`Site ${me} public IP (this firewall)`,`Its own internet-facing address. Site ${pr} uses it as the peer / remote gateway.`],
+function LH(k,f,lab){const d=S[k],me=k.toUpperCase(),pr=k==='a'?'B':'A',v=d.vendor,pv=S[k==='a'?'b':'a'].vendor,pn=V[pv].short,mn=V[v].short;
+ const GWT={fgt:'Remote Gateway',pan:'Peer Address',cp:'interoperable device IP',asa:'peer IP',ftd:'Endpoint IP (Extranet)'}[pv];
+ const GWF={fgt:'Remote Gateway › IP Address',pan:'IKE Gateway › Peer Address',cp:'Interoperable Device › IPv4 Address',asa:'tunnel-group name and crypto map / VTI peer',ftd:'Node B › Endpoint IP Address'}[pv];
+ const NWF={fgt:'remote subnets (phase 2 / routes)',pan:'proxy-ID remote / static routes',cp:'VPN domain of the interoperable device',asa:'remote network (ACL / routes)',ftd:'Node B protected networks / routes'}[pv];
+ const L={
+ pub:[`Site ${me} public IP <span style="color:var(--accent)">= Site ${pr}'s ${GWT}</span>`,`This ${mn}'s own internet address. On Site ${pr} (${pn}) it goes into ${GWF}.`],
  pfx:['Prefix length of that public IP',`Mask of the WAN interface that owns the public IP, e.g. 24 or 29.`],
  wan:[v==='asa'?'Outside interface nameif':v==='ftd'?'Outside interface (logical name)':v==='cp'?'External interface':'WAN interface (faces the internet)',v==='asa'?'The nameif, e.g. outside — not GigabitEthernet0/0. IKE is enabled here.':v==='ftd'?'Logical name in FMC, e.g. outside. Used as the VPN / tunnel source.':v==='pan'?'Interface that owns the public IP, e.g. ethernet1/1.':'Interface that owns the public IP; the tunnel is built out of it.'],
- nets:[`Site ${me} local subnets (behind this firewall)`,`Networks that sit behind Site ${me}. They become the remote subnets on Site ${pr}. One per line.`],
+ nets:[`Site ${me} local subnets <span style="color:var(--accent)">= Site ${pr}'s remote subnets</span>`,`Networks behind this ${mn}. On Site ${pr} (${pn}) they become the ${NWF}. One per line.`],
  lan:[v==='asa'?'Inside interface nameif':v==='ftd'?'Inside interface (logical name)':'LAN interface (where the local subnets live)',v==='fgt'?'Used in the firewall policies to and from the tunnel.':'Used for the NAT exemption and packet-tracer tests.'],
- tunIp:[v==='cp'||v==='asa'||v==='ftd'?`Site ${me} VTI IP (this side)`:`Site ${me} tunnel IP (this side, optional)`,`Its own tunnel address with mask, e.g. 169.254.10.1/30. Site ${pr} takes the other address in the same /30.`],
+ tunIp:[`Site ${me} ${v==='cp'||v==='asa'||v==='ftd'?'VTI':'tunnel'} IP${v==='cp'||v==='asa'||v==='ftd'?'':' (optional)'} <span style="color:var(--accent)">= Site ${pr}'s next hop</span>`,`This side's tunnel address with mask, e.g. 169.254.10.1/30. Site ${pr} routes to it and uses the other address in the same /30.`],
  panTun:['Tunnel interface number','The N in tunnel.N, e.g. 10 → tunnel.10. Must be unused.'],
  zIn:['Zone of the local subnets','Existing zone of the LAN side, e.g. trust.'],zVpn:['Zone for the tunnel interface','Created if it does not exist, e.g. VPN.'],
  panRtr:[d.panRouter==='lr'?'Logical router name':'Virtual router name','The router that holds the LAN and WAN interfaces, usually default.'],
@@ -627,13 +631,13 @@ function LH(k,f,lab){const d=S[k],me=k.toUpperCase(),pr=k==='a'?'B':'A',v=d.vend
  asaVti:['Tunnel interface ID','The N in interface TunnelN. Must be unused.'],asaMap:['Crypto map name','If outside already has a crypto map, enter its name — an interface takes only one.'],asaSeq:['Crypto map sequence number','Must be unused in that crypto map; lower number = checked first.'],
  certName:[{fgt:'Local certificate name',pan:'Local certificate name',cp:'Gateway certificate (nickname)',asa:'Identity trustpoint name',ftd:'Cert Enrollment object name'}[v],`Site ${me}'s own certificate, already installed with its private key. Leave blank for ${certOf(d).name}.`],
  caName:[`CA that signed Site ${pr}`,{fgt:'CA certificate name as imported on this FortiGate.',pan:'CA certificate name; goes into the certificate profile.',cp:'Trusted CA object name in SmartConsole.',asa:'Trustpoint name holding that CA certificate.',ftd:'CA as named in FMC (part of the enrollment).'}[v]],
- dn:[`Site ${me} certificate subject (DN)`,`Exactly as in Site ${me}'s certificate, e.g. CN=vpn-a.example.com, O=Example. Site ${pr} checks for it.`],
+ dn:[`Site ${me} certificate subject (DN) <span style="color:var(--accent)">= Site ${pr}'s expected peer ID</span>`,`Exactly as in Site ${me}'s certificate, e.g. CN=vpn-a.example.com, O=Example. Site ${pr} checks for it.`],
  ftdVti:['Tunnel ID','0–10413, unique on the FTD.'],ftdZone:['Security zone for the VTI','Access rules match tunnel traffic by this zone.'],ftdIn:['Security zone of the local subnets','Existing inside zone used in the access rules.'],ftdAcp:['Access control policy','The policy assigned to this FTD in FMC.']}[f];
  return L||[lab,'']}
 const fld=(k,f,lab,ph,extra)=>{const[l,h]=LH(k,f,lab);return`<label class="f">${l}<input data-k="${k}" data-f="${f}" value="${esc(S[k][f])}" placeholder="${esc(ph||'')}" spellcheck="false"${extra||''}>${h?`<span class="hint">${h}</span>`:''}</label>`};
 function siteBox(k){const d=S[k],v=V[d.vendor];const vs=`--vc:var(${v.col});--vg:var(--g-${d.vendor})`;
   let h=`<div class="box" style="${vs}"><div class="bh"><span class="vdot"></span><h3 style="margin:0">Site ${k.toUpperCase()} · ${esc(d.name||v.short)}</h3><div class="sp"></div><span class="hint">${esc(v.short)} ${esc(d.ver)}</span></div>
-   <div class="hint" style="margin-top:-4px">Values of Site ${k.toUpperCase()} itself. The peer's IP and subnets are taken from Site ${k==='a'?'B':'A'} automatically.</div>
+   <div class="hint" style="margin-top:-4px">Facts about Site ${k.toUpperCase()} only, entered once. The blue part of each label shows where the same value is used on Site ${k==='a'?'B':'A'}'s config.</div>
    <div class="row">${fld(k,'pub','Public IP (tunnel endpoint)','198.51.100.10')}${d.vendor==='pan'?fld(k,'pfx','Prefix length on that interface','24',' inputmode="numeric"'):(d.vendor==='asa'?fld(k,'wan','Outside interface (nameif)','outside'):d.vendor==='ftd'?fld(k,'wan','Outside interface (logical name)','outside'):fld(k,'wan','WAN interface',v.wan))}</div>
    ${d.vendor==='pan'?`<div class="row">${fld(k,'wan','WAN interface',v.wan)}${fld(k,'panTun','Tunnel interface number','10',' inputmode="numeric"')}</div>`:''}
    <label class="f">${LH(k,'nets')[0]}<textarea data-k="${k}" data-f="nets" rows="3" spellcheck="false" placeholder="10.10.0.0/16">${esc(d.nets)}</textarea><span class="hint">${LH(k,'nets')[1]}</span></label>`;
