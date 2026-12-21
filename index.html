@@ -243,7 +243,7 @@ const side=(vendor,o)=>Object.assign({vendor,ver:V[vendor].vers[V[vendor].vers.l
   cpMode:'domain',cpVti:10,cpPkg:'Standard',cpLayer:'Network',cpComm:'',
   asaMode:'vti',asaVti:100,asaMap:'outside_map',asaSeq:10,
   ftdMode:'vti',ftdVti:1,ftdZone:'VTI-Zone',ftdIn:'inside_zone',ftdAcp:'',
-  certName:'',caName:'',dn:'',rgw:''},o||{});
+  certName:'',caName:'',dn:'',rgw:'',rnets:''},o||{});
 const DEF=()=>({a:side('fgt',{name:'FGT-HQ',pub:'198.51.100.10',nets:'10.10.0.0/16',tunIp:'169.254.10.1/30'}),b:side('pan',{name:'PA-BRANCH',pub:'203.0.113.20',nets:'10.20.0.0/16',tunIp:'169.254.10.2/30'}),
   t:{name:'HQ-BRANCH',auth:'psk',psk:'',natt:true,dpd:true,sel:'auto'},c:{...PRESETS.rec.c},preset:'rec',step:0,out:'a',view:'gui'});
 let S=DEF();
@@ -301,6 +301,7 @@ function checks(){const R=[],e=(s,t,d)=>R.push({s,t,d});const A=S.a,B=S.b,c=S.c;
   for(const k of['a','b']){const d=S[k],L=k.toUpperCase();
     if(!ipRx.test(d.pub))e('err',`Site ${L}: public IP "${d.pub||'empty'}" is not a valid IPv4 address.`,'This is the address the peer connects to.');
     const n=parseNets(d.nets);if(!n.length)e('err',`Site ${L}: add at least one protected subnet.`);for(const x of n){if(x.bad)e('err',`Site ${L}: "${x.bad}" is not a valid subnet (use 10.10.0.0/16).`);else if(x.host)e('warn',`Site ${L}: ${x.orig} has host bits set; it will be used as ${x.cidr}.`)}
+    if(d.rnets){const rn=parseNets(d.rnets);for(const x of rn)if(x.bad)e('err',`Site ${L}: remote subnet "${x.bad}" is not valid (use 10.20.0.0/16).`);if(normN(d.rnets)!==normN(S[k==='a'?'b':'a'].nets))e('warn',`Site ${L}'s remote subnets differ from Site ${k==='a'?'B':'A'}'s local subnets.`,`Phase 2 selectors and routes on Site ${L} use ${rn.filter(x=>!x.bad).map(x=>x.cidr).join(', ')}, but Site ${k==='a'?'B':'A'} offers its own local subnets. This only works if Site ${k==='a'?'B':'A'} NATs its networks to these addresses.`)}
     if(d.rgw&&!ipRx.test(d.rgw))e('err',`Site ${L}: remote gateway "${d.rgw}" is not a valid IPv4 address.`);
     if(d.rgw&&ipRx.test(d.rgw)&&d.rgw!==S[k==='a'?'b':'a'].pub)e('info',`Site ${L} connects to ${d.rgw}, not Site ${k==='a'?'B':'A'}'s WAN IP ${S[k==='a'?'b':'a'].pub}: Site ${k==='a'?'B':'A'} is treated as behind NAT.`,'Keep NAT traversal on. Peers behind NAT usually need a local ID (FQDN or the NAT IP) that the other side expects.');
     if(ipRx.test(d.pub)&&/^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(d.pub))e('info',`Site ${L}'s WAN IP ${d.pub} is private: this firewall is behind NAT. Enter its NAT public IP as Site ${k==='a'?'B':'A'}'s remote gateway.`,'Keep NAT traversal on and consider setting a local ID (FQDN) so the peer can identify it.');
@@ -350,7 +351,7 @@ const M={
 /* ================= generators ================= */
 const certOf=d=>({name:d.certName||`${safe(d.name||'gw',40)}-cert`,ca:d.caName||'Corp-Root-CA',dn:d.dn||`CN=${String(d.name||'gw').toLowerCase()}.example.com`});
 const isCert=()=>S.t.auth==='cert';
-function ctx(k){const d=S[k],p0=S[peerOf(k)],p={...p0,pub:d.rgw||p0.pub},tn=safe(S.t.name,d.vendor==='fgt'?15:31);const L=parseNets(d.nets).filter(x=>!x.bad),R=parseNets(p.nets).filter(x=>!x.bad);const sm=selMode();
+function ctx(k){const d=S[k],p0=S[peerOf(k)],p={...p0,pub:d.rgw||p0.pub,nets:d.rnets||p0.nets},tn=safe(S.t.name,d.vendor==='fgt'?15:31);const L=parseNets(d.nets).filter(x=>!x.bad),R=parseNets(p.nets).filter(x=>!x.bad);const sm=selMode();
   const pairs=sm.m==='pairs'?L.flatMap(l=>R.map(r=>[l,r])):[[{ip:'0.0.0.0',mask:'0.0.0.0',cidr:'0.0.0.0/0'},{ip:'0.0.0.0',mask:'0.0.0.0',cidr:'0.0.0.0/0'}]];
   return{d,p,tn,L,R,pairs,sm,cert:isCert(),me:certOf(d),them:certOf(p),c:S.c,psk:S.t.psk||'<pre-shared-key>',peerName:safe(p.name||'PEER',31),myName:safe(d.name||'GW',31),ti:tip(d.tunIp),tp:tip(p.tunIp)}}
 const C=t=>`# ${t}`;
@@ -623,7 +624,8 @@ function LH(k,f,lab){const d=S[k],me=k.toUpperCase(),pr=k==='a'?'B':'A',v=d.vend
  rgw:[`Remote gateway IP <span style="color:var(--accent)">= Site ${pr}'s public IP</span>`,`Where Site ${me} sends IKE (port 500/4500). Filled in from Site ${pr}; edit only if Site ${pr} is behind NAT.`],
  pfx:['Prefix length of the WAN IP',`Mask of the WAN interface that owns the public IP, e.g. 24 or 29.`],
  wan:[`Site ${me} WAN port`+(v==='asa'?' (nameif)':v==='ftd'?' (logical name)':''),v==='asa'?'The nameif, e.g. outside — not GigabitEthernet0/0. IKE is enabled here.':v==='ftd'?'Logical name in FMC, e.g. outside. Used as the VPN / tunnel source.':v==='pan'?'Interface that owns the public IP, e.g. ethernet1/1.':'Interface that owns the public IP; the tunnel is built out of it.'],
- nets:[`Site ${me} local subnets <span style="color:var(--accent)">= Site ${pr}'s remote subnets</span>`,`Networks behind this ${mn}. On Site ${pr} (${pn}) they become the ${NWF}. One per line.`],
+ nets:[`Site ${me} local subnets (behind this ${mn})`,`One per line. Site ${pr} (${pn}) uses them as ${NWF}.`],
+ rnets:[`Remote subnets <span style="color:var(--accent)">= Site ${pr}'s local subnets</span>`,''],
  lan:[v==='asa'?'Inside interface nameif':v==='ftd'?'Inside interface (logical name)':'LAN interface (where the local subnets live)',v==='fgt'?'Used in the firewall policies to and from the tunnel.':'Used for the NAT exemption and packet-tracer tests.'],
  tunIp:[`Site ${me} ${v==='cp'||v==='asa'||v==='ftd'?'VTI':'tunnel'} IP${v==='cp'||v==='asa'||v==='ftd'?'':' (optional)'} <span style="color:var(--accent)">= Site ${pr}'s next hop</span>`,`This side's tunnel address with mask, e.g. 169.254.10.1/30. Site ${pr} routes to it and uses the other address in the same /30.`],
  panTun:['Tunnel interface number','The N in tunnel.N, e.g. 10 → tunnel.10. Must be unused.'],
@@ -638,17 +640,21 @@ function LH(k,f,lab){const d=S[k],me=k.toUpperCase(),pr=k==='a'?'B':'A',v=d.vend
  dn:[`Site ${me} certificate subject (DN) <span style="color:var(--accent)">= Site ${pr}'s expected peer ID</span>`,`Exactly as in Site ${me}'s certificate, e.g. CN=vpn-a.example.com, O=Example. Site ${pr} checks for it.`],
  ftdVti:['Tunnel ID','0–10413, unique on the FTD.'],ftdZone:['Security zone for the VTI','Access rules match tunnel traffic by this zone.'],ftdIn:['Security zone of the local subnets','Existing inside zone used in the access rules.'],ftdAcp:['Access control policy','The policy assigned to this FTD in FMC.']}[f];
  return L||[lab,'']}
+const normN=t=>String(t||'').split(/[\s,;]+/).filter(Boolean).join(' ');
+const rnetsNote=k=>{const d=S[k],p=S[k==='a'?'b':'a'],P=k==='a'?'B':'A';return d.rnets&&normN(d.rnets)!==normN(p.nets)?`<span class="chip" style="--c:var(--amber)">Overridden</span> Differs from Site ${P}'s local subnets. Only correct if Site ${P} translates (NATs) its networks.`:`<span class="chip" style="--c:var(--green)">Linked</span> Same as Site ${P}'s local subnets. Networks behind Site ${P} that this side reaches through the tunnel.`};
 const rgwNote=k=>{const d=S[k],p=S[k==='a'?'b':'a'],P=k==='a'?'B':'A';return d.rgw&&d.rgw!==p.pub?`<span class="chip" style="--c:var(--amber)">Overridden</span> Site ${P}'s WAN IP is ${esc(p.pub)}; this side connects to ${esc(d.rgw)} (Site ${P} behind NAT).`:`<span class="chip" style="--c:var(--green)">Linked</span> Same as Site ${P}'s WAN IP. Change it only if Site ${P} sits behind NAT.`};
 const fld=(k,f,lab,ph,extra)=>{const[l,h]=LH(k,f,lab);const val=f==='rgw'?(S[k].rgw||S[k==='a'?'b':'a'].pub):S[k][f];return`<label class="f">${l}<input data-k="${k}" data-f="${f}" value="${esc(val)}" placeholder="${esc(ph||'')}" spellcheck="false"${extra||''}>${h?`<span class="hint">${h}</span>`:''}</label>`};
 function siteBox(k){const d=S[k],v=V[d.vendor];const vs=`--vc:var(${v.col});--vg:var(--g-${d.vendor})`;
   let h=`<div class="box" style="${vs}"><div class="bh"><span class="vdot"></span><h3 style="margin:0">Site ${k.toUpperCase()} · ${esc(d.name||v.short)}</h3><div class="sp"></div><span class="hint">${esc(v.short)} ${esc(d.ver)}</span></div>
-   <div class="hint" style="margin-top:-4px">① is this firewall's own WAN IP and port. ② is the peer it connects to, filled in from Site ${k==='a'?'B':'A'}. Blue text shows where a value is used on the other side.</div>
+   <div class="hint" style="margin-top:-4px">① this firewall's WAN IP and port · ② the peer it connects to · ③ local and remote subnets. Remote values are filled in from Site ${k==='a'?'B':'A'} and stay linked unless you change them.</div>
    <div class="sub">① This firewall</div>
    <div class="row">${fld(k,'pub','','198.51.100.10')}${d.vendor==='asa'?fld(k,'wan','','outside'):d.vendor==='ftd'?fld(k,'wan','','outside'):fld(k,'wan','',v.wan)}</div>
    ${d.vendor==='pan'?`<div class="row">${fld(k,'pfx','','24',' inputmode="numeric"')}${fld(k,'panTun','','10',' inputmode="numeric"')}</div>`:''}
    <div class="sub">② Remote gateway</div>
    <div class="row">${fld(k,'rgw','',S[k==='a'?'b':'a'].pub)}<div class="rgwnote" id="rgwn-${k}">${rgwNote(k)}</div></div>
-   <label class="f">${LH(k,'nets')[0]}<textarea data-k="${k}" data-f="nets" rows="3" spellcheck="false" placeholder="10.10.0.0/16">${esc(d.nets)}</textarea><span class="hint">${LH(k,'nets')[1]}</span></label>`;
+   <div class="sub">③ Networks through the tunnel</div>
+   <div class="row"><label class="f">${LH(k,'nets')[0]}<textarea data-k="${k}" data-f="nets" rows="3" spellcheck="false" placeholder="10.10.0.0/16">${esc(d.nets)}</textarea><span class="hint">${LH(k,'nets')[1]}</span></label>
+   <label class="f">${LH(k,'rnets')[0]}<textarea data-k="${k}" data-f="rnets" rows="3" spellcheck="false" placeholder="${esc(S[k==='a'?'b':'a'].nets)}">${esc(d.rnets||S[k==='a'?'b':'a'].nets)}</textarea><span class="hint" id="rnn-${k}">${rnetsNote(k)}</span></label></div>`;
   if(d.vendor==='fgt')h+=`<div class="row">${fld(k,'lan','LAN interface (for policies)','port2')}${fld(k,'tunIp','Tunnel IP (optional)','169.254.10.1/30')}</div>`;
   if(d.vendor==='pan')h+=`<div class="row3">${fld(k,'zIn','Inside zone','trust')}${fld(k,'zVpn','VPN zone','VPN')}${fld(k,'tunIp','Tunnel IP (optional)','169.254.10.2/30')}</div>
    <div class="row"><label class="f">Routing<select data-k="${k}" data-f="panRouter"><option value="vr"${d.panRouter==='vr'?' selected':''}>Virtual router (legacy)</option><option value="lr"${d.panRouter==='lr'?' selected':''}>Logical router (Advanced Routing)</option></select><span class="hint">Logical router only if Advanced Routing is enabled on the firewall.</span></label>${fld(k,'panRtr','Router name','default')}</div>
@@ -739,9 +745,10 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
   if(t.dataset.tpl!=null){loadTpl(+t.dataset.tpl);return}
   if(t.id==='btnReset'){S=DEF();paint();toast('Started over');return}
   if(t.id==='btnTheme'){const r=document.documentElement,cur=r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');r.dataset.theme=cur==='dark'?'light':'dark';return}});
-function setVal(el){const k=el.dataset.k,f=el.dataset.f;if(!k||!f)return null;const o=k==='t'?S.t:k==='c'?S.c:S[k];let v=el.type==='checkbox'?el.checked:el.value;if(f==='rgw'&&v.trim()===S[k==='a'?'b':'a'].pub)v='';
+function setVal(el){const k=el.dataset.k,f=el.dataset.f;if(!k||!f)return null;const o=k==='t'?S.t:k==='c'?S.c:S[k];let v=el.type==='checkbox'?el.checked:el.value;if(f==='rgw'&&v.trim()===S[k==='a'?'b':'a'].pub)v='';if(f==='rnets'&&normN(v)===normN(S[k==='a'?'b':'a'].nets))v='';
   if(k==='c'&&['ike','p1dh','pfs','p1life','p2life'].includes(f))v=+v||0;if(['pfx','panTun','cpVti'].includes(f))v=+v||'';o[f]=v;if(k==='c')S.preset='';return{k,f}}
-document.addEventListener('input',e=>{const r=setVal(e.target);if(!r)return;if(r.f==='pub'||r.f==='rgw'){for(const k of['a','b']){const n=$('rgwn-'+k);if(n)n.innerHTML=rgwNote(k);if(r.f==='pub'&&k!==r.k&&!S[k].rgw){const i=document.querySelector(`[data-k=${k}][data-f=rgw]`);if(i)i.value=S[r.k].pub}}}if(r.f==='psk')pskMeter();if(r.f==='name'&&r.k!=='t'){const o=document.querySelectorAll(`.devname[data-k=${r.k}]`);o.forEach(x=>{if(x!==e.target)x.value=S[r.k].name})}
+document.addEventListener('input',e=>{const r=setVal(e.target);if(!r)return;if(r.f==='nets'||r.f==='rnets'){for(const k of['a','b']){const n=$('rnn-'+k);if(n)n.innerHTML=rnetsNote(k);if(r.f==='nets'&&k!==r.k&&!S[k].rnets){const i=document.querySelector(`[data-k=${k}][data-f=rnets]`);if(i)i.value=S[r.k].nets}}}
+  if(r.f==='pub'||r.f==='rgw'){for(const k of['a','b']){const n=$('rgwn-'+k);if(n)n.innerHTML=rgwNote(k);if(r.f==='pub'&&k!==r.k&&!S[k].rgw){const i=document.querySelector(`[data-k=${k}][data-f=rgw]`);if(i)i.value=S[r.k].pub}}}if(r.f==='psk')pskMeter();if(r.f==='name'&&r.k!=='t'){const o=document.querySelectorAll(`.devname[data-k=${r.k}]`);o.forEach(x=>{if(x!==e.target)x.value=S[r.k].name})}
   if(r.k==='c'&&(r.f==='p1life'||r.f==='p2life'))return;paintTun();const sh=$('selh');if(sh)sh.textContent=selMode().label});
 document.addEventListener('change',e=>{const r=setVal(e.target);if(!r)return;
   if(['ver','via','cpMode','panRouter','asaMode','ftdMode','auth'].includes(r.f)){paintDevs(r.k);if(S.step===0)paintP0()}
