@@ -476,8 +476,8 @@ function genCP(k){const x=ctx(k),{d,p,tn,L,R,c}=x,api=d.via==='mgr',route=d.cpMo
    ...(x.cert?[C(`Certificates: create Trusted CA "${x.them.ca}" and set Matching Criteria (CA + DN ${x.them.dn}) on "${peer}" in SmartConsole; no shared secret is used.`)]:[]),
    C('Older API versions spell DH groups with a space ("group 14") and have no rekey or granularity fields (R80.x): set those in SmartConsole.'),'',
    C('5. Access rule that matches the community'),
-   mc(`add access-rule layer "${d.cpLayer||'Network'}" position "top" name "${tn} VPN" source.1 "${tn}_local" source.2 "${tn}_remote" destination.1 "${tn}_remote" destination.2 "${tn}_local" vpn.community.1 "${comm}" action "Accept" track.type "Log"`),'',
-   C('The VPN column takes the community as vpn.community.1. If your API version rejects it, add the rule without it and set the VPN column in SmartConsole.'),'',
+   mc(`add access-rule layer "${d.cpLayer||'Network'}" position "top" name "${tn} VPN" source.1 "${tn}_local" source.2 "${tn}_remote" destination.1 "${tn}_remote" destination.2 "${tn}_local" vpn "${comm}" action "Accept" track.type "Log"`),'',
+   C('If your API version rejects the vpn value, add the rule without it and pick the community in the VPN column in SmartConsole.'),'',
    C('6. Publish and install'),mc('publish'),mc(`install-policy policy-package "${d.cpPkg||'Standard'}" access true targets.1 "${gw}"`),mc('logout')];
   const clish=route?[C(`Gaia clish on gateway ${gw}: VPN Tunnel Interface (after the community is installed)`),
    `add vpn tunnel ${d.cpVti||10} type numbered local ${x.ti?x.ti.ip:'<local-vti-ip>'} remote ${x.tp?x.tp.ip:'<peer-vti-ip>'} peer ${peer}`,
